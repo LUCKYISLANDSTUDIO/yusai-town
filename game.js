@@ -838,7 +838,7 @@ const lisaArt={
   "tablet": "characters/lisa/tablet.webp"
 };
 const masayukiArt="characters/masayuki/neutral.png";
-const el=id=>document.getElementById(id);let here="platform",testHour=null,returnFocus=null,npcVisible=undefined,talking=false,chatIndex=0,pose=null,lastGreetingBand=null;
+const el=id=>document.getElementById(id);let here="platform",returnFocus=null,npcVisible=undefined,talking=false,chatIndex=0,pose=null,lastGreetingBand=null;
 const shopResidentArt={
   "RUI": {
     "neutral": "characters/rui/neutral.png",
@@ -903,7 +903,7 @@ const chats={
  park:{greet:"おっ、こんにちは！ 約束の木のそばで休憩してるんだ。",town:"この大きな桜は結彩町のシンボルだよ。いい場所だろ？",plan:"しばらくここでのんびりして、20時には帰ろうかな。",casual:["ここは座って景色を眺めるだけでも気持ちいいよな。","散歩したら小腹が空いたなぁ。帰りに何か食べようかな。"]}}
 
 const periods=h=>h>=6&&h<10?["朝","morning"]:h>=10&&h<16?["昼","day"]:h>=16&&h<18?["夕方","dusk"]:["夜","night"];
-function time(){const parts=new Intl.DateTimeFormat("ja-JP",{timeZone:"Asia/Tokyo",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());const h=testHour===null?Number(parts.find(p=>p.type==="hour").value):testHour,m=testHour===null?parts.find(p=>p.type==="minute").value:"00";return{h,m}}
+function time(){const parts=new Intl.DateTimeFormat("ja-JP",{timeZone:"Asia/Tokyo",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());const h=Number(parts.find(p=>p.type==="hour").value),m=parts.find(p=>p.type==="minute").value;return{h,m}}
 const eventGakuArt={
   "neutral": "characters/gaku/neutral.webp",
   "wave": "characters/gaku/wave.webp"
@@ -949,7 +949,7 @@ function finishEvent(completed=false,quiet=false){
  if(!quiet){clock();if(npcVisible)setPose(npcVisible,"neutral");say(completed?"日常イベント「"+e.title+"」を見終わりました。引き続き街を探索できます。":"日常イベントを中断しました。時間内ならもう一度見られます。","案内");renderCommands()}
 }
 function clock(){
- const {h,m}=time(),[label,cls]=periods(h);el("period").textContent=label;el("clock").textContent=String(h).padStart(2,"0")+":"+m;el("clockLabel").textContent=testHour===null?"日本時間":"時間帯テスト中";
+ const {h,m}=time(),[label,cls]=periods(h);el("period").textContent=label;el("clock").textContent=String(h).padStart(2,"0")+":"+m;el("clockLabel").textContent="日本時間";
  if(!riding&&!canEnter(here,h)){const gate=scenes[here].gate,exit=scenes[here].outside||shops[gate].exit;closeModal();go(exit);say(shops[gate].name+"は閉店しました。"+(exit==="entrance"?"受付":"店外")+"に戻りました。",exit==="entrance"?"正幸":"案内");return}
  const sc=scenes[here],business=sc.statusShop||sc.gate;
  el("scene").className="scene "+cls+((sc.indoor||here==="entrance")?" indoor":"")+(talking?" talking":"")+(eventState?" story":"");
@@ -990,8 +990,8 @@ const newResidentChat={
  town:{text:"結彩町には、まだ知られていないことがいくつもありそうですね。歩いてみると、何か見つかるかもしれません。",pose:"think"},
  casual:[{text:"……答えは、案外近くにあるものですよ。",pose:"serious"},{text:"焦らず、ゆっくり考えるとしましょう。",pose:"think"}]}}
 };
-let kaedeCostume="auto",lastCostume=null;
-function costume(){if(kaedeCostume!=="auto")return kaedeCostume;const month=Number(new Intl.DateTimeFormat("ja-JP",{timeZone:"Asia/Tokyo",month:"numeric"}).format(new Date()));return [12,1,2].includes(month)?"winter":"normal"}
+let lastCostume=null;
+function costume(){const month=Number(new Intl.DateTimeFormat("ja-JP",{timeZone:"Asia/Tokyo",month:"numeric"}).formatToParts(new Date()).find(p=>p.type==="month").value);return [12,1,2].includes(month)?"winter":"normal"}
 function residentArt(id){return id==="KAEDE"&&costume()==="winter"?shopResidentArt.KAEDE_WINTER:residents[id].art}
 function defaultPose(id){return id==="LiSA"||newResidentChat[id]?"wave":"neutral"}
 
@@ -1121,5 +1121,5 @@ function floorGuide(){
 }
 function shopGuide(){const m=openModal("結彩商店街｜店舗案内");guideList(m,[["RUELLE",shopStatus("ruelle")],["SUMIRE すみれ花店",shopStatus("sumire")],["青葉写真館","外観を探索可能"],["23:47 COFFEE",shopStatus("coffee")],["つくし書房","準備中"],["こもれびベーカリー","準備中"],["やまぐち青果","準備中"]]);tilegrid(m,["ruelle_out","sumire_out","coffee_out","aoba"]);note(m,"営業時間は試作版の仮設定です。")}
 el("reset").onclick=()=>go("platform");
-el("clockTest").onclick=()=>{const m=openModal("時間帯テスト"),g=document.createElement("div");g.className="clockbuttons";for(const [h,l] of [[1,"深夜 01:00"],[2,"深夜 02:00"],[8,"朝 08:00"],[9,"開店前 09:00"],[10,"開店 10:00"],[11,"昼 11:00"],[12,"昼 12:00"],[13,"昼 13:00"],[15,"昼 15:00"],[17,"夕方 17:00"],[18,"夜 18:00"],[19,"閉店前 19:00"],[20,"閉店 20:00"],[21,"夜 21:00"],[23,"夜 23:00"],[null,"日本時間に戻す"]])g.append(button(l,()=>{testHour=h;clock();closeModal()},"tool"+(testHour===h?" active":"")));m.append(g);title(m,"日常イベント");guideList(m,townEvents.map(e=>[e.title,fmtHour(e.from)+"〜"+fmtHour(e.to)+(availableEvent(e.scene)?"　発生中":"　時間外")]));m.append(button("花を買う理由｜11時にテスト",()=>{testHour=11;closeModal();if(go("sumire"))startEvent("flower")},"cmd story-action"));title(m,"KAEDE｜衣装テスト");const sg=document.createElement("div");sg.className="season-select";for(const [v,l] of [["auto","自動（冬12〜2月）"],["normal","通常服"],["winter","冬服"]])sg.append(button(l,()=>{kaedeCostume=v;clock();closeModal()},"tool"+(kaedeCostume===v?" active":"")));m.append(sg);title(m,"住人の現在地");guideList(m,Object.keys(residents).map(id=>[residents[id].name,residentPlace(id)?scenes[residentPlace(id).place].name:"不在"]));title(m,"KOBA｜テスト用行動スケジュール");const list=document.createElement("div");list.className="schedule-list";for(const x of residents.KOBA.schedule){const row=document.createElement("div");row.className="schedule-row"+(residentPlace("KOBA")?.place===x.place?" active":"");const a=document.createElement("span"),b=document.createElement("span");a.textContent=fmtHour(x.from)+"〜"+fmtHour(x.to);b.textContent=scenes[x.place].name;row.append(a,b);list.append(row)}const row=document.createElement("div");row.className="schedule-row"+(!residentPlace("KOBA")?" active":"");const a=document.createElement("span"),b=document.createElement("span");a.textContent="20:00〜10:00";b.textContent="帰宅・不在";row.append(a,b);list.append(row);m.append(list);note(m,"KOBA、店舗営業時間、住人の移動時間は試験用の仮設定です。");title(m,"店舗の営業時間");guideList(m,Object.keys(shops).map(k=>[shops[k].name,shopStatus(k)]));title(m,"PARUPUNTE｜受付担当");guideList(m,[["10:00〜20:00　LiSA",isOpen()?"勤務中":"不在"],["20:00〜翌10:00　正幸",isOpen()?"不在":"勤務中"]]);m.append(button("エントランスへ移動",()=>{closeModal();go("entrance")}));note(m,"今回は同じ提供画像に色調フィルターを適用した仮演出です。本番では時間帯ごとの背景画像に差し替えられます。")};
+document.getElementById("clockTest")?.remove();
 go("platform");setInterval(clock,1000);
