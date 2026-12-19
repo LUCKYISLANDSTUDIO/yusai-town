@@ -1,0 +1,30 @@
+/* Seasonal scene, using the approved full-body Fairy MIA PNG with its own wings. */
+#fairyHomeBtn[hidden],#fairyTownBtn[hidden],#fairyNews[hidden],#fairyBanner[hidden]{display:none!important}
+.fairy-news{background:linear-gradient(120deg,#314a46,#233638);border:1px solid #c5cfa27a;border-radius:8px;padding:16px!important;margin:10px 0}
+.fairy-news .tool{justify-self:start;margin-top:4px}
+.tree-light{position:absolute;z-index:1;inset:0;pointer-events:none;opacity:0;transition:opacity .5s;background:radial-gradient(ellipse at 49% 36%,#fffbe1a0 0%,#d3fff176 12%,#d9e6b82e 29%,transparent 47%)}
+.scene.tree-awake .tree-light{opacity:1;animation:tree-breathe 5s ease-in-out infinite}
+.tree-light::before,.tree-light::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 38% 32%,#fff 0 1px,#d9fff8aa 2px,transparent 7px),radial-gradient(circle at 53% 21%,#fff 0 1px,#faffcf88 2px,transparent 7px),radial-gradient(circle at 58% 43%,#fff 0 1px,#d9fff8aa 2px,transparent 7px),radial-gradient(circle at 43% 48%,#fff 0 1px,#eaffcdaa 2px,transparent 7px),radial-gradient(circle at 69% 29%,#fff 0 1px,#eaffcdaa 2px,transparent 7px);animation:fairy-sparkle 4s ease-in-out infinite alternate}
+.tree-light::after{transform:translate(-6%,5%);animation-delay:-2s}
+.npc.npc-fairy{width:39%;height:72%;bottom:auto;overflow:visible;align-items:center;isolation:isolate;animation:fairy-hover 4.8s ease-in-out infinite}
+.npc.npc-fairy img{width:100%;height:94%;object-fit:contain;object-position:center center;filter:drop-shadow(0 0 4px #d9f9df80)!important}
+.npc.npc-fairy .npc-name{bottom:0;color:#f2ffe4;border-color:#d4efb3;background:#183b3aec;text-shadow:0 0 5px #9effbf}
+.scene.talking .npc.npc-fairy{height:82%;width:45%;top:12%;animation:none}
+#speaker.fairy-speaker{color:#c4f7cc}
+.fairy-banner{position:absolute;z-index:4;left:50%;top:3%;transform:translateX(-50%);padding:6px 12px;border:1px solid #d6edb7bb;border-radius:5px;background:#173d3adf;color:#f3ffdb;font-size:12px;letter-spacing:.035em;text-align:center;max-width:62%;box-shadow:0 3px 16px #0005;pointer-events:none}
+.cmd.fairy-action,.hot.fairy-action{border-color:#c9eab6;background:#234f48;color:#f1ffe1}
+.cmd.fairy-action:hover,.hot.fairy-action:hover{background:#dbf4c9;color:#18352e}
+@keyframes tree-breathe{0%,100%{opacity:.65}50%{opacity:1}}
+@keyframes fairy-sparkle{0%{opacity:.35}100%{opacity:1}}
+@keyframes fairy-hover{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-4%)}}
+@media(max-width:670px){.fairy-banner{font-size:9px;padding:4px 7px;top:2%;max-width:54%}.npc.npc-fairy .npc-name{bottom:1px}}
+@media(prefers-reduced-motion:reduce){.tree-light,.tree-light::before,.tree-light::after,.npc.npc-fairy{animation:none!important;transition:none!important}}
+
+/* Keep the tree visible between both characters. */
+#meetingMia[hidden],.scene.talking.tree-awake .loc{display:none!important}
+#meetingMia{position:absolute;z-index:2;left:2%;top:14%;width:43%;height:85%;object-fit:contain;object-position:center bottom;pointer-events:none;transition:filter .25s}
+.scene.meeting .npc.npc-fairy{left:74%;width:44%;top:15%;height:79%;pointer-events:none}
+.scene.meeting #meetingMia,.scene.meeting .npc.npc-fairy img{filter:brightness(.8) saturate(.84)!important}
+.scene.meeting #meetingMia[data-lit="yes"],.scene.meeting .npc.npc-fairy img[data-lit="yes"]{filter:drop-shadow(0 0 6px #ffedbd97)!important}
+.scene.meeting .fairy-banner{white-space:nowrap;top:2%}
+@media(prefers-reduced-motion:reduce){#meetingMia,.scene.meeting .npc img{transition:none}}

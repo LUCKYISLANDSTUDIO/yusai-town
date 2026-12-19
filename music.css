@@ -1,0 +1,32 @@
+.npc.npc-shop.npc-mia{--pose-height:232%}
+.station-panel{display:grid;gap:14px;padding:14px;border:1px solid #72664d;border-radius:12px;background:linear-gradient(150deg,#283b51,#111b2b);color:#f6efdf}
+.station-deck{display:flex;align-items:center;gap:16px;min-width:0;border:1px solid #43546a;border-radius:12px;padding:13px;background:#172637}
+.station-disc{flex:0 0 clamp(72px,24vw,132px);aspect-ratio:1;position:relative;display:grid;place-items:center;border-radius:50%;background:repeating-radial-gradient(circle at center,#101923 0px,#101923 4px,#2d3c4d 6px,#101923 8px);box-shadow:0 5px 17px #0007}
+.station-disc::after{content:"LIS";font-size:12px;color:#121b2b;font-weight:bold;position:absolute;inset:32%;display:grid;place-items:center;border-radius:50%;background:#dfc58d}
+.station-cover{position:absolute;inset:25%;width:50%;height:50%;object-fit:cover;border-radius:50%;z-index:1}
+.station-cover[hidden]{display:none}
+.station-now{flex:1;min-width:0;display:grid;gap:8px}
+.station-now small{font-size:11px;letter-spacing:.08em;color:#e6c58c}
+.station-now strong{font-size:clamp(16px,4vw,24px);overflow-wrap:anywhere}
+.station-status{color:#b8c8d8;font-size:12px;margin:0;min-height:1.4em}
+.station-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.station-controls .tool{min-height:42px;border-color:#778194;color:#d9e5ee;background:#283c50;text-align:center}
+.station-controls .station-play{background:#dfc58d;color:#162330;font-weight:700;border-color:#dfc58d}
+.station-controls .tool[aria-pressed="true"]{border-color:#e6c58c;color:#e6c58c}
+.station-tracks{display:grid;gap:6px}
+.music-track{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:8px;text-align:left;align-items:center;min-height:48px;padding:10px;border:1px solid #43546a;border-radius:8px;background:#223449}
+.music-track:hover,.music-track.selected{border-color:#e2c085;background:#334b60}
+.music-number,.music-length{color:#b7c2ce;font-size:12px}
+.music-title{overflow-wrap:anywhere;font-size:14px}
+.music-dock{position:fixed;bottom:0;left:0;right:0;display:flex;align-items:center;gap:10px;justify-content:space-between;z-index:9;padding:10px max(12px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:#142638;color:#f3e6cb;border-top:1px solid #c0a36d;box-shadow:0 -4px 22px #0007}
+.music-dock[hidden]{display:none!important}
+body.music-dock-visible{padding-bottom:100px}
+.dock-copy{min-width:0;flex:1;display:grid;gap:3px}
+.dock-copy span{letter-spacing:.08em;font-size:10px;color:#dfc58d}
+.dock-copy strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+.dock-copy small{color:#b7c4cc;font-size:11px;overflow-wrap:anywhere}
+.dock-controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.dock-controls audio{height:42px;width:260px;max-width:100%}
+.dock-controls .tool{min-height:38px;white-space:nowrap;border-color:#778194;background:#283c50;color:#eee6d2}
+@media(max-width:720px){.music-dock{display:grid;gap:5px}.dock-copy strong{font-size:13px}.dock-controls{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,auto);gap:4px}.dock-controls audio{width:100%;min-width:0}.dock-controls .tool{padding:6px;font-size:11px}.dock-copy small:empty{display:none}body.music-dock-visible{padding-bottom:135px}.station-panel{padding:10px}.station-deck{padding:8px;gap:10px}}
+@media(max-width:400px){.dock-controls{grid-template-columns:repeat(3,1fr)}.dock-controls audio{grid-column:1/-1}.dock-controls .tool{min-height:32px}body.music-dock-visible{padding-bottom:174px}}

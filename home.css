@@ -1,0 +1,70 @@
+[hidden]{display:none!important}
+:root{--home-ink:#18252b;--home-gold:#e5cca1;--home-green:#315544;--home-paper:#f6e8cc}
+body{background:var(--home-ink)}
+.official-home{width:min(1100px,100%);margin:0 auto;padding:0 24px 26px}
+.home-header{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;align-items:center;padding:12px 0;color:var(--home-gold);border-bottom:1px solid #cdb18b36}
+.home-wordmark{font-size:clamp(12px,2.1vw,19px);font-weight:500;letter-spacing:.14em;text-align:center;line-height:1.35}
+.home-icon{width:44px;height:44px;border:1px solid #cdb18b55;border-radius:8px;display:grid;place-items:center;font-size:25px;line-height:1}
+.home-icon:hover{background:#425650}
+.home-hero{margin:22px 0 30px;border:1px solid #bca58078;border-radius:15px;overflow:hidden;min-height:460px;position:relative;isolation:isolate;display:flex;align-items:flex-end;color:white}
+.hero-photo,.hero-shade{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-photo{z-index:-2;transition:filter .4s;object-position:center}
+.home-hero.morning .hero-photo{filter:brightness(1.06) saturate(.95)}
+.home-hero.dusk .hero-photo{filter:brightness(.78) sepia(.17) saturate(1.12)}
+.home-hero.night .hero-photo{filter:brightness(.6) saturate(.82) contrast(1.05)}
+.hero-shade{z-index:-1;background:linear-gradient(90deg,#142027eF 0%,#142027b0 28%,#14202745 62%,transparent 82%),linear-gradient(0deg,#142027bb,transparent 45%)}
+.hero-content{padding:clamp(24px,5vw,60px);width:min(100%,550px)}
+.hero-content h1{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;letter-spacing:.17em;font-size:clamp(42px,7vw,74px);font-weight:600;line-height:1.13;margin:0;color:var(--home-paper);text-shadow:0 2px 14px #0006}
+.hero-content h1 span{display:block;color:var(--home-gold);font-family:system-ui,sans-serif;letter-spacing:.18em;font-size:clamp(17px,3vw,25px);font-weight:500;margin-top:14px}
+.hero-content p{font-size:15px;line-height:1.7;margin:18px 0 24px}
+.hero-clock{position:absolute;right:16px;top:16px;background:#18252bdc;border:1px solid #e5cca177;border-radius:7px;padding:8px 12px;color:var(--home-gold);text-align:right;font-size:12px;font-variant-numeric:tabular-nums}
+.hero-clock time{font-size:19px;color:var(--home-paper);font-weight:600}
+.hero-clock small{display:block;color:#ddd7ca;font-size:10px}
+.home-primary,.home-secondary{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px;width:100%;max-width:310px;border-radius:7px;padding:12px 18px;font-size:15px;font-weight:600;text-align:left}
+.home-primary{background:var(--home-gold);color:#202d2d}
+.home-secondary{background:#17272be8;color:#f6e8cc;border:1px solid #e5cca1aa;margin-top:10px}
+.home-primary:hover{background:#f4dfb8}
+.home-secondary:hover{background:var(--home-green)}
+.home-primary span,.home-secondary span{font-size:22px}
+.home-section{margin:32px 0}
+.home-section h2{font-family:system-ui,sans-serif;font-size:22px;letter-spacing:.09em;color:var(--home-gold);font-weight:600;display:flex;gap:10px;align-items:baseline;margin:0 0 15px}
+.home-section h2 span{font-family:inherit;font-size:12px;letter-spacing:.05em;color:#c3cecb;font-weight:400}
+.home-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.home-card{display:flex;flex-direction:column;min-width:0;text-align:left;padding:0;overflow:hidden;border:1px solid #61716d;border-radius:10px;background:#273a40;color:#f5eee5;transition:background .15s,border-color .15s}
+.home-card:hover{border-color:var(--home-gold);background:#365048}
+.home-card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.home-card-copy{display:grid;gap:5px;padding:12px;min-height:72px}
+.home-card strong{font-size:16px;font-weight:600;letter-spacing:.05em;color:var(--home-gold)}
+.home-card small{font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+.home-news-list{display:grid;gap:12px}
+.home-news-entry{padding:14px 0;border-bottom:1px solid #62726e;display:grid;gap:6px}
+.home-news-entry time{font-size:12px;color:var(--home-gold)}
+.home-news-entry strong{font-size:15px;font-weight:600}
+.home-news-entry p{font-size:13px;line-height:1.7;color:#d5dbd7;margin:0}
+.home-footer{border-top:1px solid #61716d;text-align:center;color:#cad2d0;padding:23px 0 0}
+.home-footer-links{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 18px}
+.home-footer-links button{font-size:12px;padding:10px 0}
+.home-footer p{font-size:12px;letter-spacing:.06em;margin:12px 0 5px}
+.home-footer small{font-size:11px;color:var(--home-gold)}
+.home-work-list{display:grid;gap:10px;margin:14px 0}
+.home-work{border:1px solid #52676a;background:#23383e;border-radius:8px;padding:14px;display:grid;gap:8px;min-width:0;overflow-wrap:anywhere}
+.home-work strong{color:var(--home-gold);font-size:16px}
+.home-work p{margin:0;font-size:14px;line-height:1.6}
+.home-work small{color:#c7d4cf;font-size:12px}
+.home-work a{color:var(--home-gold);font-size:14px;text-decoration:underline;min-height:32px;display:flex;align-items:center}
+.home-find{width:100%;background:#14252c;color:#f5eee5;border:1px solid #c3ab7f;border-radius:6px;font:inherit;padding:12px;margin:0 0 10px}
+.home-menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(max-width:760px){.official-home{padding:0 14px 20px}.home-hero{min-height:400px;margin:16px 0 24px}.home-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.home-section{margin:26px 0}.hero-content{padding:24px}.hero-shade{background:linear-gradient(0deg,#142027f5 0%,#142027a0 42%,#14202730 75%,transparent 95%)}.hero-photo{object-position:53% center}.hero-content p{margin:12px 0 18px;font-size:14px}.home-primary,.home-secondary{max-width:none}.hero-clock{right:10px;top:10px}.home-card-copy{padding:10px;min-height:66px}.home-card strong{font-size:15px}}
+@media(max-width:360px){.official-home{padding:0 9px 16px}.home-header{gap:4px;grid-template-columns:40px minmax(0,1fr) 40px}.home-icon{width:40px;height:40px}.home-wordmark{letter-spacing:.08em}.hero-content{padding:18px}.home-card-copy{padding:9px}.home-card strong{font-size:14px}}
+
+/* ローカルの開発確認のみ。公開環境では hidden のまま。 */
+.local-preview{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:8px 16px;color:#e9d4a0;background:#243537;font-size:12px}
+.local-preview[hidden],#previewTownBtn[hidden]{display:none!important}
+.room-action{border-color:#b8a77e;color:#f4e3bf}
+.npc.npc-shop.npc-chiaki{--pose-height:232%}
+
+/* Original B1 shop displays: preserve all of the poster including the title and products. */
+.shop-work-cover{display:block;width:100%;max-width:460px;max-height:320px;object-fit:contain;object-position:left center;aspect-ratio:4/3;border:1px solid #ad8a65;border-radius:7px;background:#18222b}
+
+.shop-official-link{display:flex!important;flex-direction:column;align-items:flex-start;gap:9px;max-width:100%}
+.shop-official-link span{padding:7px 0;color:#edd4a0;font-weight:bold}
