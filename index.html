@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>結彩町 | YUSAI TOWN WEB EDITION</title>
+<meta name="description" content="CREATORS CAFE PARUPUNTEのある結彩町を巡り、住人たちの日常を楽しむ。">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="backgrounds/platform.webp">
+</head>
+<body>
+<main class="shell">
+<header class="top"><div class="brand"><div class="crest" aria-hidden="true">❋</div><div><h1>結彩町</h1><small>YUSAI TOWN</small></div></div><div class="time"><span class="status" id="period"></span><strong id="clock">--:--</strong><small id="clockLabel">日本時間</small></div></header>
+<section class="world" aria-label="結彩町探索画面">
+<div class="scene" id="scene"><img id="background" alt="" decoding="async"><div class="tint"></div><div class="loc"><small>現在地 / <span id="area"></span></small><strong id="location"></strong></div><span class="business" id="business" hidden></span><button type="button" id="npc" class="npc" aria-label="住人と話す" hidden><img id="npcArt" alt=""><span class="npc-name"><span id="npcName"></span> <span aria-hidden="true">◇</span></span></button><div id="hotspots" class="hotspots"></div><div id="eventStage" class="event-stage" aria-label="住人同士の会話イベント" hidden><div class="event-banner"><span id="eventTitle"></span><small id="eventProgress"></small></div><div id="eventLeft" class="event-person gaku"><img id="eventGaku" alt="GAKU"><span>GAKU</span></div><div id="eventRight" class="event-person sumire"><img id="eventSumire" alt="SUMIRE"><span>SUMIRE</span></div></div><div class="scene-hint">画面内の案内を選択して移動</div></div>
+<div class="console"><div class="dialog" aria-live="polite"><small id="speaker">案内</small><p id="message"></p></div><div class="commands" id="commands"></div></div>
+</section>
+<div class="tools"><nav aria-label="共通コマンド" class="toolbar"><button id="direct" class="tool accent">ダイレクト移動</button><button id="map" class="tool">街の案内</button><button id="reset" class="tool">駅ホームに戻る</button><button id="clockTest" class="tool">時間帯テスト</button></nav><span class="foot">© 2026 LUCKY ISLAND STUDIO · WEB EDITION 0.7</span></div>
+</main>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><div class="modal-head"><h2 id="modalTitle"></h2><button class="close" id="close" aria-label="閉じる">×</button></div><div id="modalContent"></div></div></div>
+<div id="elevatorAnim" class="elevator-anim" role="status" aria-live="polite"><div class="elevator-sign"><strong id="elevatorFloor">1F</strong><small>エレベーター移動中</small></div></div>
+<script src="events/flower.js"></script>
+<script src="game.js"></script>
+</body></html>
