@@ -1,7 +1,7 @@
 .lc-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:6px 12px;min-height:44px;background:#112727f5;color:#ffebbc;border:1px solid #ceb17a;border-radius:24px;cursor:pointer;font:600 14px system-ui;box-shadow:0 3px 10px #0003;font-variant-numeric:tabular-nums;white-space:nowrap}
 .lc-button:hover,.lc-button:focus-visible{background:#264942;border-color:#ffe1a0}
 .lc-button:before,#lcWallet .lc-seal:before{content:'♣';display:grid;place-items:center;border-radius:50%;width:24px;height:24px;color:#764419;background:linear-gradient(135deg,#cd8336,#ffedaa 45%,#d99f46 85%);box-shadow:inset 0 0 0 2px #ffe299,inset 0 0 0 3px #ab762f,0 2px 4px #0005;font: bold 17px Georgia}
-.home-hero .lc-button{position:absolute;top:16px;left:16px;z-index:2}
+.home-hero .lc-pair{position:absolute;top:16px;left:16px;z-index:2}
 .lc-button small{display:block;font:500 10px system-ui;color:#ade4c6}
 .lc-button small:empty{display:none}
 #lcWallet{width:min(92vw,384px);box-sizing:border-box;padding:26px 22px 20px;border-radius:20px;border:1px solid #c3a679;color:#fff6de;background:radial-gradient(ellipse at top,#27524b,#102528 70%);text-align:center;box-shadow:0 18px 60px #0008;margin:auto}
@@ -12,6 +12,27 @@
 #lcWallet p{font-size:14px;line-height:1.7;margin:12px 0;color:#beeace}
 #lcWallet .lc-note{font-size:12px;color:#c5d5cf;text-align:left;border-top:1px solid #ffffff30;padding:14px 0 0}
 #lcWallet button{background:#f4d597;color:#192e2e;border:none;border-radius:10px;width:100%;min-height:44px;font-weight:bold;cursor:pointer}
-@media(max-width:540px){.home-hero .lc-button{top:10px;left:10px}.lc-button{padding:5px 8px;font-size:12px;gap:5px}.top{flex-wrap:wrap}.top .crest{display:none}.top .lc-button{order:3;margin:auto}.top .time{margin-left:auto}}
+@media(max-width:540px){.home-hero .lc-pair{top:10px;left:10px}.lc-button{padding:5px 8px;font-size:12px;gap:5px}.top{flex-wrap:wrap}.top .crest{display:none}.top .lc-button{order:3;margin:auto}.top .time{margin-left:auto}}
 @media(max-width:540px){.top .lc-button{order:0}.top .time{margin-left:0}}
 @media(max-width:375px){.top .lc-button{order:3}.top .time{margin-left:auto}}
+.lc-pair{display:flex;align-items:center;gap:5px}
+.bag-toggle,#bag header button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid #ceb17a;background:#112727f5;color:#ffebbc;cursor:pointer;font-size:23px}
+@media(max-width:560px){.top .lc-pair{order:4;width:100%;justify-content:center}.top{flex-wrap:wrap}.home-hero .lc-pair{flex-direction:column;align-items:start}}
+#bag{box-sizing:border-box;margin:auto;padding:17px;width:min(94vw,418px);max-height:90dvh;border:1px solid #baa06d;border-radius:20px;color:#fdf5df;background:linear-gradient(150deg,#234840,#102528);text-align:center;box-shadow:0 18px 60px #0007;overscroll-behavior:contain}
+#bag::backdrop{background:#071615bc}
+#bag header{display:flex;justify-content:space-between;text-align:left;align-items:center}
+#bag h2{font:600 23px serif;letter-spacing:.09em;margin:3px 0}
+#bag small{font:11px Georgia;letter-spacing:.18em;color:#f2cd8d}
+#bag p{margin:10px 0;font-size:14px;line-height:1.65}
+#bag .summary{border-block:1px solid #cdb68166;color:#ffdfa7;padding:8px 0;font-size:13px}
+.bag-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#bag button{cursor:pointer}
+#bag button:hover,#bag button:focus-visible,.bag-toggle:hover{outline:2px solid #ffce83;outline-offset:2px}
+.bag-tile{padding:0 0 9px;font-size:clamp(11px,3.4vw,14px);border:1px solid #eee0bd;border-radius:12px;background:#fff6e7;color:#253e35;font-weight:bold}
+.flower-art{background:#fff6e7 url(sumire-items.png) no-repeat;background-size:200% 200%;aspect-ratio:1;border-radius:11px;margin:0 auto 5px;width:min(100%,200px)}
+.bag-tile span{display:block;color:#8c5026;margin-top:4px}
+#bag .item-name{font:600 20px serif;color:#ffdfa7}
+#bag .description{color:#d4e7dc;font-size:13px}
+#bag .receipt{color:#a0efc0}
+.bag-action{width:100%;border:1px solid #ccb78b;color:#ffeac8;background:#102728;border-radius:12px;min-height:44px;font-weight:600;margin-top:9px}
+#bag .primary{background:#f5d18f;color:#172d26}
