@@ -28,6 +28,6 @@ const HOME_CONTENT = {
   ],
   info:{
     about:{title:"スタジオ紹介",body:"LUCKY ISLAND STUDIOは、自由な発想と好奇心を大切に、福島から写真・イラスト・漫画・音楽・映像・ゲームなどを制作するクリエイティブスタジオです。"},
-    contact:{title:"お問い合わせ",body:"公式お問い合わせ先は移植準備中です。"}
+    contact:{title:"お問い合わせ",body:"メールまたは公式LINEでお問い合わせください。"}
   }
 };

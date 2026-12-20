@@ -2,8 +2,8 @@
 // 2Fの歴史・民俗学コンテンツはKAEDE民俗学研究所だけに掲載する。
 const ROOM_CONTENT={
  routes:{
-   entrance:["news","about","creators","follow"],
-   cafe:["news","newWorks","about","creators","follow"],
+   entrance:["news","about","creators","follow","contact"],
+   cafe:["news","newWorks","about","creators","follow","contact"],
    manga:["comic","libraryGuide"],
    library:["reading","libraryGuide"],
    kaede:["aizu"],
@@ -28,6 +28,9 @@ const ROOM_CONTENT={
      {...LAB_WORKS.photo,scene:"appLab"}],pending:true},
    about:{title:"ABOUT US｜スタジオ紹介",intro:"自由な発想と好奇心を大切に。",body:"LUCKY ISLAND STUDIOは、福島から写真・イラスト・漫画・音楽・映像・ゲームなどの作品を生み出すクリエイティブスタジオです。"},
    creators:{title:"CREATORS｜メンバー紹介",category:"creators"},
+   contact:{title:"お問い合わせ",works:[
+     {title:"メールでお問い合わせ",detail:"lucky.island.studio.2023@gmail.com",url:"mailto:lucky.island.studio.2023@gmail.com",contact:"メールを作成"},
+     {title:"LUCKY ISLAND STUDIO 公式LINE",detail:"LINEで友だちに追加して、トークからお問い合わせください。",url:"https://lin.ee/Q7GVP0g",contact:"LINEを開く"}]},
    follow:{title:"FOLLOW US｜公式SNS",works:[SOCIAL.studioIG,SOCIAL.creatorIG,SOCIAL.lis,SOCIAL.author,
      {title:"YouTube",detail:"映像・ゲーム実況・ミュージックビデオ",url:"https://www.youtube.com/@luckyislandstudio"}]},
    comic:{title:"漫画ラウンジ｜作品案内",works:[SOCIAL.daily,SOCIAL.art,SOCIAL.town]},

@@ -47,11 +47,11 @@ function homeWork(category,work){
   if(work.url){
     try{
       const url=new URL(work.url,location.href);
-      if(!["https:","http:"].includes(url.protocol)||work.shop&&url.protocol!=="https:")throw new Error("invalid url");
+      if(!["https:","http:"].includes(url.protocol)&&!(work.contact&&url.protocol==="mailto:")||work.shop&&url.protocol!=="https:")throw new Error("invalid url");
       link=document.createElement("a");link.href=url.href;link.target="_blank";link.rel="noopener noreferrer";
       if(work.shop)link.className="shop-official-link";
-      const label=document.createElement("span");const service=url.hostname==="note.com"?"noteで読む":url.hostname==="www.instagram.com"?"Instagramを見る":"";
-      if(service)link.setAttribute("aria-label",work.title+"を"+service);
+      const label=document.createElement("span");const service=work.contact|| (url.hostname==="note.com"?"noteで読む":url.hostname==="www.instagram.com"?"Instagramを見る":"");
+      if(service&&!work.contact)link.setAttribute("aria-label",work.title+"を"+service);
       label.textContent=service?service+" ↗":work.shop?"公式ショップを開く ↗":"作品を開く ↗";link.append(label);
     }catch{}
   }
@@ -83,12 +83,18 @@ function homeInfo(id){
   if(id==="creators"){homeCategory(id);return}
   const info=HOME_CONTENT.info[id];if(!info)return;
   const panel=openHomeModal(info.title);note(panel,info.body);
+  if(id==="contact"){
+    const list=document.createElement("div");list.className="home-work-list";
+    for(const w of ROOM_CONTENT.panels.contact.works)list.append(homeWork(null,w));
+    panel.append(list);
+  }
 }
 function homeMenu(){
   const panel=openHomeModal("メニュー");const grid=document.createElement("div");grid.className="home-menu-grid";
   grid.append(button("結彩町を訪れる",()=>enterTown(),"cmd"),button("コンテンツ一覧",browseHome,"cmd"));
   for(const cat of HOME_CONTENT.categories)grid.append(button(cat.title+" ｜ "+cat.jp,()=>homeCategory(cat.id),"cmd"));
   grid.append(button("スタジオ紹介",()=>homeInfo("about"),"cmd"),button("最新情報",()=>{closeModal();homeEl("newsTitle").focus({preventScroll:true});homeEl("newsTitle").scrollIntoView({block:"center"})},"cmd"));
+  grid.append(button("お問い合わせ",()=>homeInfo("contact"),"cmd"));
   panel.append(grid);
 }
 function homeSearch(){
