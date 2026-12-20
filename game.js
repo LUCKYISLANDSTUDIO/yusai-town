@@ -901,7 +901,7 @@ const scenes={
   "floor": "4F",
   "name": "4F LIS RETRO GAME LAB",
   "desc": "懐かしくて、新しいゲームの世界。LISオリジナルゲームを遊べます。",
-  "look": "レトロなゲーム開発室の案内ポスター。ぎん＆ななキャッチとPARUPUNTE ESCAPEを公開しています。",
+  "look": "レトロなゲーム開発室の案内ポスター。ぎん＆ななキャッチ、CAMERA PANIC、TOWER JUMP、PARUPUNTE ESCAPEの4作品が並んでいます。",
   "links": [
    [
     "app",
@@ -1270,7 +1270,7 @@ function startTalk(){
  talking=true;chatIndex=0;clock();setPose(id,defaultPose(id));say(greeting(id),residentName(id));renderCommands()
 }
 const kobaLabChat={topics:[["研究室案内","guide"],["機材の話","equipment"],["開発の話","development"],["秘密の話","secret"],["雑談する","casual"]],lines:{
- guide:{text:"ゲーム開発室では、ぎん＆ななキャッチと脱出ゲームが遊べるぞ。アプリ開発室ではLIS PHOTO NAVIを試せる。好きな方へ行ってみてくれ！",pose:"neutral"},
+ guide:{text:"ゲーム開発室は全部で4本だ。CHIAKIの撮影ゲームに、Y0SH1T3RUのタワージャンプもあるぞ！アプリ開発室ではLIS PHOTO NAVIを試せる。好きな方へ行ってみてくれ！",pose:"neutral"},
  equipment:{text:"カメラは設定を考えるのも面白いんだよな。LIS PHOTO NAVIには露出計算やND計算、撮影設定の目安があるぞ。",pose:"equipment"},
  development:{text:"懐かしい液晶ゲームから、オリジナルの脱出ゲームまで。自分たちのアイデアを形にするのがこの研究室だ！",pose:"think"},
  secret:{text:"夜のPARUPUNTEには、ちょっと不思議な仕掛けがあるらしいぞ。おっと……詳しくは脱出ゲームを遊んでみてくれ！",pose:"surprise"},

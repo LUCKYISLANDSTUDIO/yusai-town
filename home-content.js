@@ -2,7 +2,7 @@
 // 未設定の作品は「移植準備中」として表示する。街の営業時間とは独立。
 const HOME_CONTENT = {
   categories: [
-    { id:"game", title:"GAME", jp:"オリジナルゲーム", image:"lab-art-game-lab.png", scene:"gameLab", works:[LAB_WORKS.catch,LAB_WORKS.escape]},
+    { id:"game", title:"GAME", jp:"オリジナルゲーム", image:"lab-art-game-lab.png", scene:"gameLab", works:Object.values(LAB_WORKS).filter(work=>work.kind==="game")},
     { id:"video", title:"YouTube", jp:"映像・ゲーム実況", image:"backgrounds/cinema.webp", scene:"cinema", works:[
       {title:"LIS YouTube CHANNEL",detail:"オリジナル映像・ミュージックビデオ・ゲーム実況",url:"https://www.youtube.com/@luckyislandstudio"}]},
     { id:"music", title:"MUSIC", jp:"オリジナル楽曲", image:"backgrounds/music.webp", scene:"music", works:[
@@ -22,6 +22,7 @@ const HOME_CONTENT = {
       {title:"LiSA・CHIAKI・MIA・KOBA・JYURI",detail:"PARUPUNTEの仲間たち",info:true}]}
   ],
   news:[
+    {date:"2026年12月20日",title:"4Fにレトロゲームが2本仲間入り！",detail:"CHIAKIの『CAMERA PANIC』とY0SH1T3RUの『TOWER JUMP』が登場。トップの「GAME」からはいつでも遊べます。"},
     {date:"2026年12月20日",title:"公式ブログとInstagramのご案内",detail:"BLOGからnoteの連載を、ページ下部のFOLLOW USからスタジオとY0SH1T3RUの近況をご覧いただけます。"},
     {date:"2026年12月20日",title:"結彩町へようこそ！",detail:"まずは駅から街を歩いてみませんか？　すぐに遊びたい方は「作品・サービス」からゲームや撮影アプリを直接開けます。"},
     {date:"2027年1月1日〜31日",title:"冬のソングバード公園で「約束の木と光の歌」",detail:"正午と夕方5時から、それぞれ1時間だけ。約束の木のそばで、そっと耳をすませてみてください。"}
