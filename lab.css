@@ -1,5 +1,5 @@
 .npc.npc-shop.npc-koba-lab{--pose-height:230%}
-.lab-work-cover{width:100%;max-width:420px;aspect-ratio:16/9;object-fit:contain;background:#132129;display:block;border-radius:6px;border:1px solid #54696b}
+.lab-work-cover{width:100%;max-width:420px;height:auto;justify-self:center;object-fit:contain;background:#132129;display:block;border-radius:6px;border:1px solid #54696b}
 .lab-launch{background:#28454e;border-color:#c4a675;color:#f3dfb8;min-height:44px}
 .lab-viewer{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:#101a20;color:#f2e8d8}
 .lab-viewer[hidden]{display:none!important}
