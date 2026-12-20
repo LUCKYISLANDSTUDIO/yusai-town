@@ -14,7 +14,8 @@ const HOME_CONTENT = {
       SOCIAL.lis,SOCIAL.author,SOCIAL.daily,SOCIAL.art,SOCIAL.town,{...SOCIAL.cycle,scene:"cycle"},
       {title:"KAEDE民俗学研究所",detail:"歴史・文化・民俗学の作品は研究所で紹介",info:true,scene:"kaede"}]},
     { id:"app", title:"APP", jp:"カメラ・便利ツール", image:"lab-art-photo-navi.png", scene:"appLab", works:[LAB_WORKS.photo]},
-    { id:"shop", title:"SHOP", jp:"公式ショップ", image:"backgrounds/b1.webp", scene:"b1", works:[SHOP_WORKS.suzuri,SHOP_WORKS.stores]},
+    { id:"shop", title:"SHOP", jp:"公式ショップ", image:"backgrounds/b1.webp", scene:"b1", works:[SHOP_WORKS.suzuri,SHOP_WORKS.stores,
+      {title:"Y0SH1T3RUのLINEスタンプ",detail:"LINEで使えるスタンプを、新着順にご覧いただけます。",shop:"line",contact:"LINEスタンプ一覧を見る",url:"https://line.me/S/shop/sticker/author/6378909/new?lang=ja&utm_source=gnsh_staut"}]},
     { id:"creators", title:"CREATORS", jp:"クリエイター紹介", image:"backgrounds/cafe.webp", scene:"entrance", works:[
       SOCIAL.studioIG,SOCIAL.creatorIG,
       {title:"LUCKY ISLAND STUDIO",detail:"福島から、写真・イラスト・漫画・音楽・映像などの作品を制作するクリエイティブスタジオ。",info:true},
