@@ -28,17 +28,13 @@ const ROOM_CONTENT={
      {...LAB_WORKS.photo,scene:"appLab"}],pending:true},
    about:{title:"ABOUT US｜スタジオ紹介",intro:"自由な発想と好奇心を大切に。",body:"LUCKY ISLAND STUDIOは、福島から写真・イラスト・漫画・音楽・映像・ゲームなどの作品を生み出すクリエイティブスタジオです。"},
    creators:{title:"CREATORS｜メンバー紹介",category:"creators"},
-   follow:{title:"FOLLOW US｜公式SNS",intro:"LISの日々の創作活動や最新情報をご紹介します。",works:[
-     {title:"Instagram",detail:"写真・イラスト・制作活動",url:""},
-     {title:"note",detail:"ブログ、作品紹介、読み物",url:""},
-     {title:"YouTube",detail:"映像・ゲーム実況・ミュージックビデオ",url:""}],pending:true},
-   comic:{title:"漫画ラウンジ｜作品案内",intro:"— 何が起こるか分からない、愉快な日常。 —",works:[
-     {title:"PARUPUNTE!!",detail:"個性豊かなクリエイターが集まる秘密基地PARUPUNTE。カメラ、ガンプラ、音楽、ゲームを通して巻き起こる、笑いあり驚きありのオリジナル日常系コメディ。",url:""},
-     {title:"オリジナル漫画・物語",detail:"ホームページ限定の漫画や物語を順次掲載予定です。",url:""}],pending:true},
-   reading:{title:"図書館｜ブログ・読み物",intro:"カフェで読書を楽しむように、ご自由にお過ごしください。",category:"blog",exclude:["PARUPUNTE CYCLE","KAEDE民俗学研究所"],pending:true},
+   follow:{title:"FOLLOW US｜公式SNS",works:[SOCIAL.studioIG,SOCIAL.creatorIG,SOCIAL.lis,SOCIAL.author,
+     {title:"YouTube",detail:"映像・ゲーム実況・ミュージックビデオ",url:"https://www.youtube.com/@luckyislandstudio"}]},
+   comic:{title:"漫画ラウンジ｜作品案内",works:[SOCIAL.daily,SOCIAL.art,SOCIAL.town]},
+   reading:{title:"図書館｜ブログ・読み物",intro:"カフェで読書を楽しむように、ご自由にお過ごしください。",category:"blog",exclude:["PARUPUNTE CYCLE","KAEDE民俗学研究所"]},
    libraryGuide:{title:"COMIC & LIBRARY｜2階の案内",intro:"漫画ラウンジ：オリジナル漫画・物語。\n図書館：LISの読み物とブログ。\n研究所：地域の歴史、文化、伝承、民俗学。",body:"CHIAKIは10:00〜13:00と15:00〜20:00に漫画ラウンジ、13:00〜15:00に図書館で案内します。"},
    aizu:{title:"KAEDE民俗学研究所｜作品・資料",intro:"— 知れば知るほど、会津は面白い。 —",works:[
-     {title:"会津知っテル？",detail:"福島県・会津地方の歴史、文化、伝統、人物、史跡、意外なエピソードを紹介するLISオリジナル企画。",url:""},
+     SOCIAL.aizu,
      {title:"なじょする？",detail:"福島を旅する読み物。歴史編・民俗学編で地域の文化や伝承を探ります。",url:""}],pending:true},
    musicPlayer:{title:"LIS MUSIC STATION｜音楽プレイヤー",action:"music"},
    musicSelection:{title:"MIA’s MUSIC SELECTION｜今月のおすすめ",intro:"2026.12 — 今月のおすすめ",works:[
@@ -57,6 +53,6 @@ const ROOM_CONTENT={
    shopGuideB1:{title:"LIS SHOP｜ショップ案内",intro:"LUCKY ISLAND STUDIOのオリジナル作品を、あなたの暮らしに。",category:"shop",body:"JYURIは10:00〜20:00にLIS SHOP入口でご案内します。画像は店舗・作品のイメージです。実際の販売・決済は各公式ショップで行います。"},
    shopGoods:{title:"LIS ORIGINAL GOODS｜SUZURI",intro:"オリジナルデザインを、もっと身近に。",works:[SHOP_WORKS.suzuri],body:"Tシャツ、トートバッグ、マグカップなど。商品・在庫・料金はリンク先の公式ショップでご確認ください。"},
    shopDigital:{title:"LIS DIGITAL STORE｜STORES",intro:"LISの創作の世界を、あなたの手元に。",works:[SHOP_WORKS.stores],body:"オリジナル楽曲・写真・イラスト・デジタル作品など。購入やダウンロードは公式ショップから。"},
-   cycleBlog:{title:"PARUPUNTE CYCLE｜ブログ",works:[{title:"PARUPUNTE CYCLE",detail:"自転車のある暮らし・サイクリングの記録。ブログの掲載先は確認後に登録します。",url:""}],pending:true}
+   cycleBlog:{title:"PARUPUNTE CYCLE｜ブログ",works:[SOCIAL.cycle]}
  }
 };

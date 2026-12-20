@@ -50,7 +50,9 @@ function homeWork(category,work){
       if(!["https:","http:"].includes(url.protocol)||work.shop&&url.protocol!=="https:")throw new Error("invalid url");
       link=document.createElement("a");link.href=url.href;link.target="_blank";link.rel="noopener noreferrer";
       if(work.shop)link.className="shop-official-link";
-      const label=document.createElement("span");label.textContent=work.shop?"公式ショップを開く ↗":"作品を開く ↗";link.append(label);
+      const label=document.createElement("span");const service=url.hostname==="note.com"?"noteで読む":url.hostname==="www.instagram.com"?"Instagramを見る":"";
+      if(service)link.setAttribute("aria-label",work.title+"を"+service);
+      label.textContent=service?service+" ↗":work.shop?"公式ショップを開く ↗":"作品を開く ↗";link.append(label);
     }catch{}
   }
   if(work.cover){
@@ -156,4 +158,10 @@ if(typeof location!=="undefined"&&location.protocol==="file:"){
   homeEl("previewTownBtn").onclick=toggleLocalPreview;
   homeEl("fairyHomeBtn").onclick=toggleFairyPreview;
   homeEl("fairyTownBtn").onclick=toggleFairyPreview;
+}
+
+for(const [item,brand,service] of [[SOCIAL.lis,"LIS","note"],[SOCIAL.author,"Y0SH1T3RU","note"],[SOCIAL.studioIG,"LIS","Instagram"],[SOCIAL.creatorIG,"Y0SH1T3RU","Instagram"]]){
+ const link=document.createElement("a"),name=document.createElement("span");
+ link.href=item.url;link.target="_blank";link.rel="noopener noreferrer";
+ name.textContent=brand;link.append(name,service+" ↗");homeEl("socialLinks").append(link);
 }
