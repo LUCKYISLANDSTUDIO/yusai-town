@@ -239,6 +239,115 @@
    }
    act14('戻る',()=>show(i.meal?i.store:false,i))
  }
+ // 店内での食事は決済後に再生。演出中は保存データを変更しない。
+ const recipes18={
+  black:['最初のひと口は、そのままで。冷めると、少しだけ甘くなるよ。','深い苦みのあとに、ほんのりと木の実の香りが残る。'],
+  latte:['今夜は少し、ミルクを多めにしておきましたよ。','白いハートがゆっくりほどける。甘い泡の向こうに、コーヒーの香り。'],
+  matcha:['氷をひと回し。この緑と白が混ざるところが、私は好きでね。','氷がからんと鳴った。ひんやりしたミルクのあとから、お茶のほろ苦さが追いかけてくる。'],
+  omelet:['熱いうちに食べてくれよ。今日は卵の焼き加減が最高なんだ！','スプーンを入れると卵がふわっと開いた。中から、甘酸っぱいチキンライスの湯気が立つ。'],
+  steak:['ソースが残ったら、隅のじゃがいもですくってみな。','ナイフを入れたとたん、肉汁とデミグラスが混ざり合った。最後のひと口は、じゃがいもで。'],
+  pasta:['耳でも味わってくれ。鉄板がまだ歌ってるぞ。','端の麺が少しだけカリッとしている。玉ねぎの甘さに、ケチャップの香ばしい匂い。'],
+  shrimp:['衣の音、聞こえるかい？ レモンは二本目に取っとくといいぞ。','サクッと軽い音。ぷりっとした海老に、レモンの香りが弾けた。'],
+  tart:['今日はね、ちょっと大きなさくらんぼを乗せておいたの。ふふっ♪','赤い実がぷちっと弾ける。カスタードの甘さと、ほろほろのタルトが重なった。'],
+  cookie:['窓のところだけ、ジャムをもうひとさじ。ハートが透けて見えるでしょ？','さくり。バターの香りの中から、少し酸っぱいジャムが顔を出した。'],
+  cake:['てっぺんのいちご、先に食べる派？ 私はね、最後まで取っておくの。','クリームがすっと溶けた。スポンジの間にも、もう一枚いちごが隠れていた。'],
+  pudding:['底のカラメルまで、ひとさじですくってみてね。','スプーンの上でぷるんと揺れた。やさしい卵の甘さを、焦がした砂糖がきゅっと引き締める。']
+ };
+ const tables18={
+  hida:['TAKASHI','neutral','KOBA','neutral','おっ！ うまそうなの食ってんなぁ！ 俺、隣いい？','同じの頼もうっと。……あのさ、ひと口くれって顔、してた？','二つの皿が空になるまで、KOBAの話は途切れなかった。'],
+  sucre:['AI','neutral','CHIAKI','smile','わぁ、窓からの光がきれい！ ここ、一緒に座っていい？','お皿の影、さくらんぼみたい。あっ、写真はいいや。今は一緒に食べよ♪','お皿を下げたあとも、ふたりで窓辺の影を探して笑った。'],
+  coffee:['MRX','coffee','MIA','wave','ねえ、隣いい？ 窓際の席、雨の日も晴れの日も音が違うんだ。','ほら、スプーンとカップで三拍子。……ふふ、Mr.Xまでリズムに乗ってる♪','MIAが小さく口ずさんだメロディーが、帰り道まで耳に残った。']
+ };
+ let audio18,output18,quiet18=false;
+ try{quiet18=localStorage.getItem('yusai.meal.mute')==='1'}catch{}
+ function prepare18(){
+  if(quiet18)return;
+  try{
+   const Engine=window.AudioContext||window.webkitAudioContext;if(!Engine)return;
+   if(!audio18){audio18=new Engine();output18=audio18.createGain();output18.connect(audio18.destination)}
+   output18.gain.value=1;audio18.resume().catch(()=>{})
+  }catch{}
+ }
+ function sound18(kind){
+  if(quiet18||!output18)return;
+  try{
+   const c=audio18;
+   function play(hz,delay,len,vol,noise=false){
+    const t=c.currentTime+delay,g=c.createGain();let src;
+    if(noise){
+     const buf=c.createBuffer(1,Math.ceil(c.sampleRate*len),c.sampleRate),v=buf.getChannelData(0);
+     for(let j=0;j<v.length;j++)v[j]=(Math.random()*2-1)*(.42+.58*Math.random());
+     src=c.createBufferSource();src.buffer=buf;const f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=hz;src.connect(f);f.connect(g)
+    }else{src=c.createOscillator();src.frequency.value=hz;src.connect(g)}
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.006);
+    g.gain.exponentialRampToValueAtTime(.0001,t+len);g.connect(output18);src.start(t);src.stop(t+len+.01)
+   }
+   if(kind==='hida'){play(3300,0,1.5,.15,true);for(let n=0;n<10;n++)play(2100+n*170,n*.067,.066,.09,true)}
+   if(kind==='coffee'){play(260,0,.16,.09);play(1230,.04,.23,.042);play(1845,.16,.28,.02)}
+   if(kind==='sucre'){play(830,0,.34,.033);play(1245,.11,.48,.026);play(1660,.22,.44,.016)}
+   if(kind==='ice'){play(1470,0,.31,.034);play(1970,.075,.36,.027)}
+   if(kind==='bite')play(1560,0,.18,.08,true);
+   if(kind==='sip')play(660,0,.38,.07,true);
+   if(kind==='door'){play(880,0,.4,.035);play(1109,.095,.5,.03)}
+  }catch{}
+ }
+ function mute18(){
+  const caption=()=>quiet18?'効果音 OFF':'効果音 ON';
+  const b=button(caption(),()=>{
+   quiet18=!quiet18;
+   try{localStorage.setItem('yusai.meal.mute',quiet18?'1':'0')}catch{}
+   if(output18)output18.gain.value=quiet18?0:1;
+   if(!quiet18){prepare18();sound18('ice')}
+   b.textContent=caption()
+  },'meal-mute');body.append(b)
+ }
+ function dine18(i,preview=false){
+  const [host,hpose,friend,fpose,ask,reply,together]=tables18[i.store];
+  const [intro,taste]=recipes18[i.id],cafe=i.store==='coffee',ice=i.id==='matcha',night=time().h>=17||time().h<6;
+  const visit=!preview&&Math.random()<.30;
+  function part(tag,cls,parent,txt=''){
+   const n=document.createElement(tag);n.className=cls;n.textContent=txt;parent.append(n);return n
+  }
+  function frame(speaker,pose,text,step){
+   panel14(preview?'試し見 ｜ '+i.name:i.name);
+   const stage=part('div','table18 '+i.store+(night?' night':''),body);
+   const bg=part('img','back18',stage);bg.alt='';bg.src=getArt(i.store);
+   part('div','wood18',stage);
+   const dish=art(i);dish.className+=' plate18';stage.append(dish);
+   if(ice||i.store==='sucre'){
+    for(let n=0;n<3;n++)part('span','shine18 s'+n,stage,'✦')
+   }else for(let n=0;n<3;n++)part('span','steam18 s'+n,stage);
+   part('span','place18',stage,shops14[i.store]);
+   const card=part('div','card18',body);
+   if(speaker){
+    const portrait=part('div','face18',card),img=part('img','',portrait);
+    const pics=residents[speaker].art;img.alt='';img.src=pics[pose]||pics.neutral
+   }
+   const copy=part('div','copy18',card);part('strong','',copy,speaker?label14(speaker):step);
+   part('div','',copy,text);
+  }
+  function finish(shared){
+   frame(null,null,shared?together:taste,'ごちそうさま');
+   msg14(preview?'見本です。LCは使っていません。':'お支払い済み　'+i.price+' LC　｜　残高 '+state.balance+' LC','summary');
+   act14('メニューに戻る',()=>show(i.store),'primary');act14('閉じる',()=>bag.close())
+  }
+  function invite(){
+   sound18('door');frame(friend,fpose,ask);
+   act14('どうぞ、一緒に！',()=>{
+    frame(friend,fpose,reply);act14('一緒にごちそうさま',()=>finish(true),'primary')
+   },'primary');
+   act14('今日はひとりで',()=>finish(false))
+  }
+  frame(host,hpose,intro);sound18(ice?'ice':i.store);
+  act14(cafe?'ひと口飲む':'いただきます',()=>{
+   sound18(cafe?'sip':'bite');
+   if(!visit)return finish(false);
+   frame(null,null,taste,'おいしいひととき');act14('誰かが席に近づいてきた',invite,'primary')
+  },'primary');
+  mute18();
+  act14(preview?'商品に戻る':'演出をスキップ',()=>preview?show(i.store,i):finish(false))
+ }
+
  function confirm14(i,who){
    panel14(who?label14(who)+' への贈り物':'店内でいただく',i);
    msg14(i.name,'item-name');
@@ -249,12 +358,14 @@
    }
    msg14(i.meal?'お支払い '+i.price+' LC　｜　注文後 '+(state.balance-i.price)+' LC':'持ち物から1つ渡します。残り '+((state.bag?.[i.id]?.count||1)-1)+' 個','summary');
    if(['slr','dslr'].includes(i.id))msg14('渡すとこのカメラは再購入するまで使えません。撮った写真は残ります。');
+   if(i.meal&&!who)mute18();
    act14(who?(i.meal?'注文して差し入れする':'プレゼントを渡す'):'注文を確定する',e=>give14(i,who,e.currentTarget),'primary');
    act14('やめる',()=>show(i.meal?i.store:false,i));
  }
  async function give14(i,who,btn){
    if(busy||!btn.isConnected||btn.disabled)return;
    busy=true;btn.disabled=true;
+   if(i.meal&&!who)prepare18();
    function run(){
      sync();if(!state)return '保存できません。';
      const data={...state,bag:{...state.bag}};
@@ -280,8 +391,9 @@
    try{error=navigator.locks?await navigator.locks.request(key,run):run()}catch{error='保存できませんでした。'}finally{busy=false}
    if(!bag.open)return;
    if(error){show(false,null,error);return}
-   panel14(who?label14(who):shops14[i.store],i);
-   if(who)answer14(who,i,state.gifts14[0]);else msg14(i.name+'を店内でゆっくり味わった。ごちそうさま！','receipt');
+   if(i.meal&&!who){dine18(i);return}
+   panel14(label14(who),i);
+   answer14(who,i,state.gifts14[0]);
    if(who&&bond17(state,who).points>=80&&!bond17(state,who).letter)act14('手紙が届いています',mail17);
    msg14('残高　'+state.balance+' LC','summary');
    if(i.meal)act14('メニューに戻る',()=>show(i.store));
@@ -356,6 +468,10 @@
         if(bag.open)show(msg?shop:false,item,msg||item.name+'をバッグに入れました。');
        },'primary');
       }
+     }
+     if(shop&&item.meal){
+       action('飲食演出を試し見（無料）',()=>{prepare18();dine18(item,true)});
+       line('見本は相席なし。注文時の効果音は切り替えられます。','description');mute18()
      }
      if(!shop&&record)action('プレゼントする',()=>choose14(item),'primary');
      action(shop?'商品一覧に戻る':'持ち物一覧に戻る',()=>show(shop));
