@@ -30,7 +30,7 @@
      }
      state=data;
      if(item){
-       if(!inStore(item.store))return 'お店の営業時間内にご購入ください。';if(item.store&&data.bag?.[item.id])return 'すでに購入済みです。';
+       if(!inStore(item.store))return 'お店の営業時間内にご購入ください。';if(item.store==="aobaStudio"&&data.bag?.[item.id])return 'すでに購入済みです。';
        if(data.balance<item.price)return '残高が足りません。';
        const old=data.bag?.[item.id];
        const next={...data,balance:data.balance-item.price,bag:{...data.bag,[item.id]:{count:(old?.count||0)+1,first:old?.first||date}}};
@@ -71,12 +71,146 @@
  ['dslr','デジタル一眼レフ',800,'町の撮影スポットが解放されます。景色をそのまま残せるカラー仕上げ。']
  ].map(([id,name,price,desc,path])=>({id,name,price,desc,path,store:'aobaStudio',rank:'★'.repeat(price>=500?3:price>=150?2:1)}));
  items.push(...gear);
+ const shops14={shiori:'栞書房',hida:'洋食屋ひだまり',sucre:"Sucre d’AI",garage49:'HOBBY GARAGE 49',cycle:'PARUPUNTE CYCLE',ruelle:'RUELLE',coffee:'23:47 COFFEE',aobaStudio:'青葉写真館',sumire:'すみれ花店'};
+ const atlas={lens:'c5',slr:'c3',dslr:'c4',case:'c7',stand:'c8',strap:'c6'};
+ const extra=[
+ ['shiori','ginkgo','イチョウの装丁本',100,'d0','金の葉が光る、結彩町の小さな物語。'],
+ ['shiori','map','結彩町の古地図',150,'c0','駅ができる前の川筋が、細い藍色で残っている。'],
+ ['shiori','novel','推理小説『月夜の鍵』',50,'c1','鍵はひとつ。開いた扉は三つ。'],
+ ['shiori','old','郷土史の古書',200,'c2','ページの間に昔の路面電車の切符が挟まっている。'],
+ ['hida','omelet','特製オムライス',50,'d1','ふわとろ卵に、仕上げは赤いケチャップ。'],
+ ['hida','steak','洋食屋のハンバーグ',75,'b6','じっくり煮込んだデミグラスソース。'],
+ ['hida','pasta','鉄板ナポリタン',50,'b7','玉ねぎを甘く炒めた懐かしい味。'],
+ ['hida','shrimp','海老フライ',75,'b8','揚げたての衣にレモンをきゅっと。'],
+ ['sucre','tart','さくらんぼタルト',50,'d2','お店のマークと同じ、真っ赤なさくらんぼ。'],
+ ['sucre','cookie','ハートクッキー',25,'b3','ハートの窓からジャムがのぞく。'],
+ ['sucre','cake','いちごショート',50,'b4','生クリームの上に大粒のいちご。'],
+ ['sucre','pudding','自家製プリン',25,'b5','ちょっぴりほろ苦いカラメル。'],
+ ['garage49','car','オレンジの49号車',300,'d3','KENTAが細部まで仕上げた一台。'],
+ ['garage49','robot','ロボットプラモ',150,'a4','青と白のオリジナル機。小さな部品から組み立てよう。'],
+ ['garage49','bear','くまのぬいぐるみ',50,'a3','赤い蝶ネクタイが自慢のふわふわのくま。'],
+ ['garage49','bunny','うさぎチャーム',50,'a5','小さな耳が揺れる、バッグのおとも。'],
+ ['cycle','tool','整備用レンチ',50,'a0','手になじむ赤いグリップ。'],
+ ['cycle','ring','チェーンリング',150,'a1','銀色に輝く自転車のパーツ。'],
+ ['cycle','helmet','サイクルヘルメット',100,'a2','さわやかな青緑のヘルメット。'],
+ ['ruelle','shoes','レトロスニーカー',100,'a6','赤と白の街歩き用スニーカー。'],
+ ['ruelle','jacket','革ジャケット',250,'a7','着るほど体になじむ一着。'],
+ ['ruelle','watch','アンティーク懐中時計',150,'a8','真鍮の蓋の奥から小さな針の音がする。'],
+ ['coffee','black','ブレンドコーヒー',25,'b0','お店の灯りのように温かい深煎り。'],
+ ['coffee','latte','カフェラテ',50,'b1','ミルクで白いハートを描いた一杯。'],
+ ['coffee','matcha','抹茶ラテ',50,'b2','氷の向こうで抹茶とミルクが重なる。']
+ ];
+ for(const [store,id,name,price,cell,desc] of extra){
+   atlas[id]=cell;items.push({store,id,name,price,desc,rank:'★'.repeat(price>=150?3:price>=75?2:1),meal:['coffee','hida','sucre'].includes(store)});
+ }
+ const replies={
+ Y0SH1T3RU:['また積みプラが増える……いや、これは今夜組むよ！','うわっ、これで明日の朝、約束の木を撮りに行こう！','ありがとう！ 制作の合間にひと息つくよ。','ありがとう！ これ、次の作品のヒントになりそうだ。'],
+ KOBA:['おおっ！ 今ちょうど腹減ってたんだよ！','甘いもんは別腹だよな。もうひとつ食えそうだ！','助かる！ ちょうど休憩にしようと思ってたんだ。','俺に？ 照れるなあ。ありがとな！'],
+ LiSA:['わぁ！ お仕事が終わったらいただくね♪','わぁ！ 受付に飾ってもいい？ ありがとう♪','ひと息つけそう。ありがとう♪','私に選んでくれたの？ 大事にするね。'],
+ CHIAKI:['えっ、嬉しい！ 食べる前に写真撮っていい？','窓辺の光にぴったり！ 花びらまで撮りたいな。','差し入れありがとう！ ちょっと休憩しようっと。','ありがとう！ 今日の一枚に残しておくね。'],
+ JYURI:['ふふっ、私の好みを分かってるじゃない♡','お店が華やぐわ。いちばん目立つところに飾るね。','ありがとう。ゆっくり味わうわね。','私に？ ふふっ、嬉しいわ。'],
+ MIA:['この香り、大好き！ 曲の続きを思いつきそう♪','わあ、カフェで過ごす時間って幸せだね！','ありがとう！ 次の曲を聴きながらいただくね。','私に？ ふふっ、なんだか元気が出るね！'],
+ GAKU:['……俺に？ いいのか？ ……ありがとう。大事にするよ。','きれいだな。帰りに花瓶も探してみるよ。','ありがとう。いただきます。','選んでくれたんだな。ありがとな。'],
+ MAKOTO:['この握り心地！ すぐ試してもいいか？','おっ、いいパーツだ！ 次の整備が楽しみだな。','作業の後にいただくよ！','サンキュー！ 作業場に持っていくよ。'],
+ KAEDE:['えっ、この資料どこで見つけたの？ 早速、調べてみます！','今夜は読書で夜更かししちゃいそう。','本を閉じて少し休みますね。ありがとう。','ありがとう。旅の記録に書いておきますね。'],
+ SUMIRE:['あら、これ……うちのお花じゃない？ ふふっ、ありがとう♡','可愛い！ お店の小窓に飾ろうかしら。','お茶の時間にぴったりね。ありがとう。','私のために？ 優しいのね。'],
+ RUI:['いいセンスしてるな。明日はこれで決まりだ。','この細工、いいなあ。コーデの主役にしよう。','気が利くね。いただくよ。','ありがとう。店に来る楽しみが増えたよ。'],
+ MRX:['ほう……いい香りだ。今夜は私が淹れてもらう番か。','この音、昔の店を思い出すよ。大切にしよう。','ありがたくいただこう。','これはどうも。次に会うのが楽しみだ。'],
+ TOMOHIRO:['このカメラで町の朝を撮ってみたかったんだ！','これ、探してたんだ！ 次の撮影に持っていくよ。','撮影帰りにうれしいな！','ありがとう！ 次に会ったら写真を見せるよ。'],
+ TAIGA:['最高！ さっそく履いて駅前まで走ってくる！','うわっ、かっこいい！ 机のど真ん中に飾るよ！','やった、いただきます！','おっ、ありがと！ また町で会おうな！'],
+ AKARI:['この香りで頭が冴えそう。もう一度、資料を見てみるわ。','今夜中に謎を解いてみせるわ。楽しみ！','休憩にちょうどいいわ。ありがとう。','ありがとう。事務所に持って帰るわね。'],
+ KANA:['やったぁ！ お姉ちゃんにも一口あげようっと！','可愛いっ！ ずっとそばに置いておくね。','わーい、いただきます！','覚えててくれたの？ ありがとね！']
+ };
+ const sweets='tart cookie cake pudding', flowers='sun rose', cute='bear bunny', coffee='black latte', camera='slr dslr';
+ const likes={
+  Y0SH1T3RU:['robot',camera],KOBA:['omelet steak pasta shrimp',sweets],LiSA:[sweets,flowers],CHIAKI:[sweets,flowers],JYURI:[sweets,flowers],
+  MIA:['black','latte matcha'],GAKU:['bear',flowers],MAKOTO:['tool','ring helmet'],KAEDE:['map old','novel ginkgo'],SUMIRE:[flowers+' luck pot',cute],
+  RUI:['jacket shoes','watch bunny'],MRX:[coffee,'watch'],TOMOHIRO:[camera,'strap film case stand lens'],TAIGA:['shoes','robot car'],AKARI:[coffee,'novel'],KANA:[sweets,cute]
+ };
+ function fav(who,i){return likes[who].findIndex(ids=>ids.split(' ').includes(i.id))}
+ function label14(who){return who==='MRX'?'Mr.X':who}
+ function panel14(title,i){
+   el('bagTitle').textContent=title;body.replaceChildren();
+   if(i)body.append(art(i));
+   if(!bag.open)bag.showModal();
+   bag.scrollTop=body.scrollTop=0;bag.querySelector('header button').focus({preventScroll:true});
+ }
+ function msg14(text,cls='description'){const p=document.createElement('p');p.textContent=text;p.className=cls;body.append(p)}
+ function act14(label,fn,style=''){body.append(button(label,fn,'bag-action '+style))}
+ function choose14(i){
+   panel14('贈る相手を選ぶ');
+   msg14(i.name+'　｜　♡ は大好きな品。町のどこにいても届けられます。','summary');
+   const grid=document.createElement('div');grid.className='bag-grid';body.append(grid);
+   for(const who of Object.keys(likes)){
+     const love=fav(who,i)>=0;
+     grid.append(button((love?'♡ ':'')+label14(who),()=>confirm14(i,who),'bag-action '+(love?'primary':'')))
+   }
+   act14('戻る',()=>show(i.meal?i.store:false,i))
+ }
+ function confirm14(i,who){
+   panel14(who?label14(who)+' への贈り物':'店内でいただく',i);
+   msg14(i.name,'item-name');
+   msg14(i.meal?'お支払い '+i.price+' LC　｜　注文後 '+(state.balance-i.price)+' LC':'持ち物から1つ渡します。残り '+((state.bag?.[i.id]?.count||1)-1)+' 個','summary');
+   if(['slr','dslr'].includes(i.id))msg14('渡すとこのカメラは再購入するまで使えません。撮った写真は残ります。');
+   act14(who?(i.meal?'注文して差し入れする':'プレゼントを渡す'):'注文を確定する',e=>give14(i,who,e.currentTarget),'primary');
+   act14('やめる',()=>show(i.meal?i.store:false,i));
+ }
+ async function give14(i,who,btn){
+   if(busy||!btn.isConnected||btn.disabled)return;
+   busy=true;btn.disabled=true;
+   function run(){
+     sync();if(!state)return '保存できません。';
+     const data={...state,bag:{...state.bag}};
+     if(i.meal){
+       if(!inStore(i.store))return '営業時間内にご注文ください。';
+       if(data.balance<i.price)return '残高が足りません。';
+       data.balance-=i.price;
+     }else{
+       const old=data.bag[i.id];if(!who||!old?.count)return '持ち物をご確認ください。';
+       if(old.count===1)delete data.bag[i.id];else data.bag[i.id]={...old,count:old.count-1};
+     }
+     if(who)data.gifts14=[{who,id:i.id,date:today()},...(data.gifts14||[])].slice(0,20);
+     localStorage.setItem(key,JSON.stringify(data));state=data;
+     display(data.balance,'本日の訪問ボーナスは受け取り済みです。');
+   }
+   let error;
+   try{error=navigator.locks?await navigator.locks.request(key,run):run()}catch{error='保存できませんでした。'}finally{busy=false}
+   if(!bag.open)return;
+   if(error){show(false,null,error);return}
+   panel14(who?label14(who):shops14[i.store],i);
+   if(who)answer14(who,i);else msg14(i.name+'を店内でゆっくり味わった。ごちそうさま！','receipt');
+   msg14('残高　'+state.balance+' LC','summary');
+   if(i.meal)act14('メニューに戻る',()=>show(i.store));
+   act14('町に戻る',()=>bag.close(),'primary');
+ }
+ function answer14(who,i){
+   const f=fav(who,i);
+   msg14((f>=0?'♥ 大好き！　':'')+i.name,'receipt');
+   msg14('「'+replies[who][f<0?(i.meal?2:3):f]+'」','item-name')
+ }
+ function log14(){
+   panel14('贈り物の記録');msg14('最近の20件　｜　名前を選ぶと返事を読み返せます。');
+   for(const r of state.gifts14){
+     const i=items.find(t=>t.id===r.id);if(!i||!likes[r.who])continue;
+     act14(r.date.slice(5)+'　'+label14(r.who)+'　'+i.name,()=>{panel14(label14(r.who),i);answer14(r.who,i);act14('記録に戻る',log14)})
+   }
+   act14('持ち物に戻る',()=>show())
+ }
+ function hand14(who){
+   sync();if(!state)return show();
+   panel14(label14(who)+' に渡す');
+   const choices=items.filter(i=>state.bag?.[i.id]);
+   msg14(choices.length?'♡ は大好きな品。渡す品を選んでください。':'バッグは空です。お店で贈り物を選んでみましょう。');
+   for(const i of choices)act14((fav(who,i)>=0?'♡ ':'')+i.name+' × '+state.bag[i.id].count,()=>confirm14(i,who));
+   act14('閉じる',()=>bag.close())
+ }
+
  const spots=['aoba','exterior','main','shopping','komorebi','park','parkview'];
  const bag=el('bag'),body=el('bagBody');
  const inStore=(id='sumire')=>!el('townShell').hidden&&scenes[here]?.gate===id&&shopOpen(id);
  let busy=false;
  function show(shop=false,item=null,note=''){
-   el('bagTitle').textContent=shop?(shop==='aobaStudio'?'青葉写真館｜機材':'すみれ花店'):'持ち物';
+   el('bagTitle').textContent=shop?shops14[shop===true?'sumire':shop]:'持ち物';
    body.replaceChildren();
    function line(str,cls=''){
     const p=document.createElement('p');p.textContent=str;p.className=cls;body.append(p);
@@ -87,19 +221,22 @@
    if(!state)line('お財布を読み込めません。保存設定をご確認ください。');
    else{
     const owned=items.filter(i=>state.bag?.[i.id]);
-    line('所持金　'+state.balance.toLocaleString('ja-JP')+' LC　｜　収集　'+owned.length+' / '+items.length,'summary');
+    line('所持金　'+state.balance.toLocaleString('ja-JP')+' LC　｜　収集　'+owned.length+' / '+items.filter(x=>!x.meal).length,'summary');
     if(note)line(note,'receipt');
     if(item){
      const record=state.bag?.[item.id];
      body.append(art(item));
      line(item.name,'item-name');
-     line('レア度 '+item.rank+'　所持数 '+(record?.count||0));
+     if(item.meal)line('店内限定　'+item.price+' LC');else line('レア度 '+item.rank+'　所持数 '+(record?.count||0));
      if(record)line('初回入手日　'+record.first.replaceAll('-','/'));
      line(item.desc,'description');
      if(shop){
-      if(item.store&&record)line('購入済みです。');else if(!inStore(item.store))line(item.store?'青葉写真館の店内で購入できます（9〜23時）。':'すみれ花店の店内で購入できます（10〜18時）。');
+      if(item.store==="aobaStudio"&&record)line('購入済みです。');else if(!inStore(item.store))line(shops14[item.store||'sumire']+'の営業時間内に店内でお求めください。');
       else if(state.balance<item.price)line('あと '+(item.price-state.balance)+' LC で購入できます。');
-      else{
+      else if(item.meal){
+       action(item.store==='coffee'?'店内で飲む':'店内で食べる',()=>confirm14(item,null));
+       action('住人に差し入れする',()=>choose14(item),'primary')
+      }else{
        line('購入後の残高　'+(state.balance-item.price)+' LC');
        action(item.price+' LC で1つ購入する',async e=>{
         if(busy)return;
@@ -112,6 +249,7 @@
        },'primary');
       }
      }
+     if(!shop&&record)action('プレゼントする',()=>choose14(item),'primary');
      action(shop?'商品一覧に戻る':'持ち物一覧に戻る',()=>show(shop));
      if(!shop&&inStore(item.store))action('買い物を続ける',()=>show(item.store||true));
     }else{
@@ -122,8 +260,11 @@
       b.prepend(art(i));const tag=document.createElement('span');
       tag.textContent=shop?i.price+' LC':'× '+state.bag[i.id].count;b.append(tag);grid.append(b);
      }
+     if(!shop&&state.gifts14?.length)action('贈り物の記録',log14);
      if(!shop)action('撮影・思い出アルバム',()=>photoMenu());
-     if(!shop)action(inStore('aobaStudio')?'カメラ・機材を買う':'青葉写真館の商品を見る',()=>show('aobaStudio'));action(shop?'持ち物を見る':inStore()?'花を買う':'すみれ花店の商品を見る',()=>show(!shop));
+     if(shop)action('持ち物を見る',()=>show());else{
+       action('お店と商品を見る',()=>{panel14('町のお店');msg14('購入は各店舗の営業時間内にどうぞ。');for(const [id,name] of Object.entries(shops14))act14(name+'　'+hours(id),()=>show(id==='sumire'?true:id));act14('持ち物に戻る',()=>show())});
+     }
     }
    }
    if(!bag.open)bag.showModal();
@@ -178,6 +319,12 @@
    if(bag.open)photoMenu(msg);
  }
  function art(i){
+   if(atlas[i.id]){
+    const cell=atlas[i.id],n='abcd'.indexOf(cell[0])*9+Number(cell[1]);
+    const a=document.createElement('div');a.className='flower-art';
+    a.style.backgroundImage='url("gifts14.webp")';a.style.backgroundSize='600% 600%';
+    a.style.backgroundPosition=(n%6*20)+'% '+(Math.floor(n/6)*20)+'%';return a;
+   }
    if(i.store){
     const icon=document.createElement('div');
     icon.style.cssText='background:radial-gradient(#355c51,#132b29);color:#f7d397;padding:18px;text-align:center;border-radius:10px;margin:0 auto 8px';
@@ -191,6 +338,12 @@
  document.querySelectorAll('.bag-toggle').forEach(b=>b.onclick=()=>openBag(false));
  const commands=el('commands');
  function offer(){
+   if(!eventState&&!fairyStory&&!el('townShell').hidden){
+    const store=scenes[here]?.gate,who=activeResident();
+    if(!talking&&shops14[store]&&store!=='sumire'&&store!=='aobaStudio'&&inStore(store)&&!commands.querySelector('.shop14'))
+     commands.prepend(button(['coffee','sucre','hida'].includes(store)?'メニュー・差し入れ':'商品を見る',()=>openBag(store),'cmd room-action shop14'));
+    if(talking&&likes[who]&&!commands.querySelector('.give14'))commands.prepend(button('プレゼントを渡す',()=>hand14(who),'cmd room-action give14'));
+   }
    if(!talking&&!eventState&&!fairyStory&&!commands.querySelector('.photo-offer')){
     if(inStore('aobaStudio'))commands.prepend(button('カメラ・機材を買う',()=>openBag('aobaStudio'),'cmd room-action photo-offer'),button('現像・アルバム',()=>photoMenu(),'cmd room-action photo-offer'));
     else if(spots.includes(here))commands.append(button('撮影・アルバム',()=>photoMenu(),'cmd room-action photo-offer'));
