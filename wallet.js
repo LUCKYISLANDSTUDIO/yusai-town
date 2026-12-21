@@ -367,6 +367,7 @@
    busy=true;btn.disabled=true;
    if(i.meal&&!who)prepare18();
    function run(){
+     if(who==="Y0SH1T3RU"&&(!talking||activeResident()!==who))return "また会えたときに渡そう。";
      sync();if(!state)return '保存できません。';
      const data={...state,bag:{...state.bag}};
      if(i.meal){
