@@ -137,19 +137,116 @@
  }
  function msg14(text,cls='description'){const p=document.createElement('p');p.textContent=text;p.className=cls;body.append(p)}
  function act14(label,fn,style=''){body.append(button(label,fn,'bag-action '+style))}
+ // 進行度は画面に表示しない。LC・持ち物と一緒に一度で保存。
+ const voices={
+ Y0SH1T3RU:['また来てくれたんだ！','机、半分空けといたよ。','まだ誰にも見せてないんだけど、見てくれる？','君の意見、いちばんに聞きたくてさ。','次の一枚も、君と一緒に撮りたいんだ。','最初の一枚','一日かけて撮った写真、結局いちばん好きなのは準備中の一枚なんだ。','机の端、君が置いていったものが写ってる。これ、君にも一枚。'],
+ KOBA:['よっ、また会ったな！','隣、空けてあるぞ。','ちょうど二人分あるんだ。','腹減ってなくても寄ってけよ。','一緒に食べる相手がいると、うまさが違うんだよな。','大盛りの秘密','ここの大盛り、昔は一人でぺろっと食えたんだ。','今日は皿を二枚もらった。ほら、でっかい方がお前の分な。'],
+ LiSA:['あっ、今日も会えた♪','ちょっとおしゃべりしよっか！','来てくれる気がしてたんだ。','今日は敬語、お休みしていい？','あなたの顔を見ると、私まで帰ってきた気分になるの。','裏返しの名札','受付の名札、裏に小さな星が描いてあるの。','緊張したときに見るお守り。あなたの分も描いたよ♪'],
+ CHIAKI:['あっ、見つけた！','一緒に撮りに行かない？','今日の一枚、先に見せるね。','最近、あなたの目線でも景色を探すんだ。','あなたと歩いた道、光まで覚えてるよ。','余白の理由','この写真、右側だけぽっかり空いてるでしょ？','そこ、あなたが立つところ。今度はタイマーで一緒に撮ろう！'],
+ JYURI:['ふふっ、また会ったわね。','今日はどんな一日だった？','お茶をいれようと思ってたの。','あなたの前では、少し肩の力が抜けるわ。','何も話さない時間まで楽しいの、あなたといると。','結び目','私ね、蝶結びを一回で決められた日は、いいことがあるの。','今日は一回で結べたわ。ほらね、あなたが来た。'],
+ MIA:['あっ、来てくれたんだ♪','さっきの曲、一緒に聴こっか。','新しいフレーズが浮かんだよ。','足音だけでわかっちゃった。','君が来ると、この町の音がちゃんと音楽になるの。','休符の向こう','新曲に、四拍だけ何も弾かないところを作ったよ。','そこで手をたたいてみて。ほら、これでふたりの曲だよ♪'],
+ GAKU:['……よう。また会ったな。','少し、歩くか？','話したいことがあったんだ。','……お前には言ってもいいかな。','うまく言えないけどさ。お前がいると、ほっとする。','小さな椅子','余った板で、小さな椅子を作ったんだ。……笑うなよ。','くまが座るのにぴったりだろ？ 今度、作り方を教えるよ。'],
+ MAKOTO:['よっ、調子どう？','いい道、見つけたぞ。','今度の休み、一緒に走ろうぜ。','お前のペース、もうわかるよ。','どこまで行っても、帰り道は一緒がいいな。','寄り道の地図','最短ルートの地図に、赤い線を一本足してみた。','遠回りだけど、ここだけ坂の向こうに町がぜんぶ見えるんだ。'],
+ KAEDE:['またお会いできましたね。','一緒に調べてみませんか？','あなたに読んでほしい一節があるの。','今日は研究の話、少しお休みしましょ。','いつか、この町の記録に二人のことも書きたいな。','名前のない道','古地図の余白に細い道を見つけたの。名前はなかったわ。','誰かとまた歩きたい道だったから、私の地図には印をつけたの。'],
+ SUMIRE:['今日もいい日ですね。','一緒に花を見ませんか？','あなたに見せたい花があるんです。','足音で顔を上げる癖がついちゃった。','あなたと迎える季節が、毎年楽しみになりました。','最初のつぼみ','種をまいたとき、何色が咲くか当てっこしたくなったんです。','つぼみが開くまで、私の答えはこの封筒の中。あなたは何色だと思う？'],
+ RUI:['お、顔なじみだな。','ちょっと聞いてくれるか？','お前ならどうするか、考えてた。','遠慮はいらないよ、いつもどおりで。','何年たっても、こうして笑ってたいもんだ。','左のポケット','この上着、左のポケットだけ少し深いんだ。','手紙を折らずに入れたくてね。ほら、これがお前の分。'],
+ MRX:['いらっしゃい。今夜も会えたね。','いつもの席だよ。','ちょうど湯が沸いたところだ。','君が来ると、つい昔話が長くなる。','君と過ごす一杯の時間が、私には大切でね。','一客のカップ','戸棚の奥に、ずっと使わずにいた一客があってね。','特別な日を待つより、友人が来た日に使うほうがいいと思ったんだ。'],
+ TOMOHIRO:['よっ、元気か？','面白い場所を見つけたんだ。','ちょっと一枚、選んでくれよ。','お前が選ぶ写真、だいたいわかってきたぞ。','何十年か先も同じ場所で撮ろうな。','二枚の裏書き','同じ街灯を撮った二枚、裏に日付を書いてみた。','三枚目の日付は空欄だ。一緒に撮りに行く日までな。'],
+ TAIGA:['やっほー！','一緒に見に行こうよ！','今日、いいことあったんだ！','失敗した話も聞いてくれる？','君が笑ってくれたら、何度だって挑戦できそう！','ゴールの先','やっと自己ベストが出たんだ！ でも止まるの忘れちゃって。','気づいたら君に報告しに走ってた。そこまで測ればよかったな！'],
+ AKARI:['また会いましたね。','少し話せるかしら？','あなたの推理も聞かせて。','あなたには隠し事ができないわね。','背中を預けられる人がいるって、心強いわ。','最後の一行','報告書の最後の一行だけ、まだ空いているの。','「協力者」の欄よ。あなたの名前、私の隣に書いていい？'],
+ KANA:['あっ、また会えた！','今日は何してたの？','ねえねえ、聞いて！','内緒の話、ひとつ増やそっか。','うれしいことがあるとね、真っ先に君を探しちゃう。','秘密の暗号','手帳に丸が二つ並んでるの、何の日かわかる？','一緒におやつを食べたい日！ 来週もいっぱい丸をつけちゃった。']
+ };
+ const thresholds=[0,30,80,150,300,500];
+ const level17=v=>thresholds.filter(t=>v>=t).length-1;
+ const special17={
+ 'GAKU:bear':'……もらったぬいぐるみ、玄関に飾ったよ。帰ってきたとき、なんか嬉しくてさ。',
+ 'KOBA:omelet':'あのオムライス、最後のひと口まで卵がふわふわだったぞ！',
+ 'MIA:latte':'あのラテのハート、曲のノートに描いちゃった♪',
+ 'Y0SH1T3RU:robot':'あのプラモ、ちゃんと組んだよ！ 今、机の上でポーズ決めてる。'
+ };
+ function bond17(data,id){
+   const saved=data.bonds17?.[id];
+   if(saved)return {...saved};
+   const last=data.gifts14?.find(x=>x.who===id);
+   return {points:0,lastGift:last?.id,giftDay:last?.date}
+ }
+ function save17(data,id,b){
+   data.bonds17={...data.bonds17,[id]:b};
+   localStorage.setItem(key,JSON.stringify(data));state=data
+ }
+ function gain17(b,n){b.points=Math.min(500,b.points+n)}
+ function note17(id,b){
+   const i=items.find(x=>x.id===b.lastGift);
+   if(!i||!b.giftDay||b.giftDay>=today())return '';
+   return special17[id+':'+i.id]||('この前の「'+i.name+'」、'+(i.meal?'おいしかったよ。':'大切にしてるよ。')+'ありがとう！')
+ }
+ function locked17(fn){return navigator.locks?navigator.locks.request(key,fn):fn()}
+ async function chat17(id){
+   let line;
+   try{line=await locked17(()=>{
+     sync();if(!state)return '';
+     const b=bond17(state,id),day=today();
+     if(b.chatDay>=day)return '';
+     const memory=note17(id,b);
+     b.chatDay=day;gain17(b,1);
+     const text=memory&&b.thanked!==b.giftDay?memory:voices[id][level17(b.points)-1];
+     if(memory)b.thanked=b.giftDay;
+     save17({...state},id,b);
+     return text
+   })}catch{return}
+   if(line&&talking&&activeResident()===id&&!eventState&&!fairyStory&&el('message').textContent===greeting(id))say(line,residentName(id))
+ }
+ const originalTalk=startTalk;
+ startTalk=function(){
+   const before=talking;originalTalk();
+   const id=activeResident();
+   if(!before&&talking&&voices[id]&&!eventState&&!fairyStory)chat17(id)
+ };
+ el('npc').onclick=startTalk;
+ function letter17(id){
+   const v=voices[id];panel14(label14(id)+' からの手紙');
+   msg14(v[5],'item-name');msg14('「'+v[6]+'」');
+   act14('続きを読む',()=>{
+    panel14(v[5]);msg14('「'+v[6]+v[7]+'」','item-name');msg14('— '+label14(id));
+    act14('手紙をしまう',async e=>{
+     const btn=e.currentTarget;btn.disabled=true;
+     try{await locked17(()=>{
+      sync();if(!state)throw Error();
+      const b=bond17(state,id);if(b.letter||b.points<80)return;
+      b.letter=today();gain17(b,5);save17({...state},id,b)
+     });if(bag.open)mail17()}catch{btn.disabled=false;msg14('保存できませんでした。もう一度お試しください。')}
+    },'primary')
+   },'primary')
+ }
+ function mailbox17(){return Object.keys(voices).filter(id=>bond17(state,id).points>=80)}
+ function mail17(){
+   panel14('住人からの手紙');for(const id of mailbox17())act14((bond17(state,id).letter?'':'新着　')+label14(id)+' ｜ '+voices[id][5],()=>letter17(id));
+   act14('持ち物に戻る',()=>show())
+ }
+
+ const sent17='今日はもう贈りました。差し入れを含め、同じ人には日本時間で1日1回です。';
  function choose14(i){
    panel14('贈る相手を選ぶ');
    msg14(i.name+'　｜　♡ は大好きな品。町のどこにいても届けられます。','summary');
+   msg14('差し入れと合わせて、ひとりに1日1回まで。');
    const grid=document.createElement('div');grid.className='bag-grid';body.append(grid);
    for(const who of Object.keys(likes)){
      const love=fav(who,i)>=0;
-     grid.append(button((love?'♡ ':'')+label14(who),()=>confirm14(i,who),'bag-action '+(love?'primary':'')))
+     const sent=bond17(state,who).giftDay>=today();
+     const pick=button((love?'♡ ':'')+label14(who)+(sent?'・済':''),()=>confirm14(i,who),'bag-action '+(love&&!sent?'primary':''));
+     if(sent){pick.disabled=true;pick.style.opacity='.55'}
+     grid.append(pick)
    }
    act14('戻る',()=>show(i.meal?i.store:false,i))
  }
  function confirm14(i,who){
    panel14(who?label14(who)+' への贈り物':'店内でいただく',i);
    msg14(i.name,'item-name');
+   if(who){
+     const b=bond17(state,who);
+     if(b.giftDay>=today()){msg14(sent17);act14('戻る',()=>show(i.meal?i.store:false,i));return}
+     if(b.lastGift===i.id)msg14('前回と同じ品です。今回はふたりの距離に変化はありません。','receipt')
+   }
    msg14(i.meal?'お支払い '+i.price+' LC　｜　注文後 '+(state.balance-i.price)+' LC':'持ち物から1つ渡します。残り '+((state.bag?.[i.id]?.count||1)-1)+' 個','summary');
    if(['slr','dslr'].includes(i.id))msg14('渡すとこのカメラは再購入するまで使えません。撮った写真は残ります。');
    act14(who?(i.meal?'注文して差し入れする':'プレゼントを渡す'):'注文を確定する',e=>give14(i,who,e.currentTarget),'primary');
@@ -169,8 +266,14 @@
        const old=data.bag[i.id];if(!who||!old?.count)return '持ち物をご確認ください。';
        if(old.count===1)delete data.bag[i.id];else data.bag[i.id]={...old,count:old.count-1};
      }
-     if(who)data.gifts14=[{who,id:i.id,date:today()},...(data.gifts14||[])].slice(0,20);
-     localStorage.setItem(key,JSON.stringify(data));state=data;
+     if(who){
+       const b=bond17(data,who),day=today();
+       if(b.giftDay>=day)return sent17;
+       gain17(b,b.lastGift===i.id?0:fav(who,i)>=0?3:1);
+       b.giftDay=day;b.lastGift=i.id;
+       data.gifts14=[{who,id:i.id,date:day,voice:voices[who][level17(b.points)-1]||''},...(data.gifts14||[])].slice(0,20);
+       save17(data,who,b)
+     }else{localStorage.setItem(key,JSON.stringify(data));state=data}
      display(data.balance,'本日の訪問ボーナスは受け取り済みです。');
    }
    let error;
@@ -178,13 +281,14 @@
    if(!bag.open)return;
    if(error){show(false,null,error);return}
    panel14(who?label14(who):shops14[i.store],i);
-   if(who)answer14(who,i);else msg14(i.name+'を店内でゆっくり味わった。ごちそうさま！','receipt');
+   if(who)answer14(who,i,state.gifts14[0]);else msg14(i.name+'を店内でゆっくり味わった。ごちそうさま！','receipt');
+   if(who&&bond17(state,who).points>=80&&!bond17(state,who).letter)act14('手紙が届いています',mail17);
    msg14('残高　'+state.balance+' LC','summary');
    if(i.meal)act14('メニューに戻る',()=>show(i.store));
    act14('町に戻る',()=>bag.close(),'primary');
  }
- function answer14(who,i){
-   const f=fav(who,i);
+ function answer14(who,i,r){
+   const f=fav(who,i);if(r?.voice)msg14(r.voice);
    msg14((f>=0?'♥ 大好き！　':'')+i.name,'receipt');
    msg14('「'+replies[who][f<0?(i.meal?2:3):f]+'」','item-name')
  }
@@ -192,13 +296,17 @@
    panel14('贈り物の記録');msg14('最近の20件　｜　名前を選ぶと返事を読み返せます。');
    for(const r of state.gifts14){
      const i=items.find(t=>t.id===r.id);if(!i||!likes[r.who])continue;
-     act14(r.date.slice(5)+'　'+label14(r.who)+'　'+i.name,()=>{panel14(label14(r.who),i);answer14(r.who,i);act14('記録に戻る',log14)})
+     act14(r.date.slice(5)+'　'+label14(r.who)+'　'+i.name,()=>{panel14(label14(r.who),i);answer14(r.who,i,r);
+     const follow=note17(r.who,{lastGift:i.id,giftDay:r.date});
+     if(follow)msg14('後日のお便り　「'+follow+'」','receipt');
+     act14('記録に戻る',log14)})
    }
    act14('持ち物に戻る',()=>show())
  }
  function hand14(who){
    sync();if(!state)return show();
    panel14(label14(who)+' に渡す');
+   if(bond17(state,who).giftDay>=today()){msg14(sent17);act14('閉じる',()=>bag.close());return}
    const choices=items.filter(i=>state.bag?.[i.id]);
    msg14(choices.length?'♡ は大好きな品。渡す品を選んでください。':'バッグは空です。お店で贈り物を選んでみましょう。');
    for(const i of choices)act14((fav(who,i)>=0?'♡ ':'')+i.name+' × '+state.bag[i.id].count,()=>confirm14(i,who));
@@ -260,6 +368,7 @@
       b.prepend(art(i));const tag=document.createElement('span');
       tag.textContent=shop?i.price+' LC':'× '+state.bag[i.id].count;b.append(tag);grid.append(b);
      }
+     if(!shop&&mailbox17().length)action((mailbox17().some(id=>!bond17(state,id).letter)?'新着 ｜ ':'')+'住人からの手紙',mail17,'primary');
      if(!shop&&state.gifts14?.length)action('贈り物の記録',log14);
      if(!shop)action('撮影・思い出アルバム',()=>photoMenu());
      if(shop)action('持ち物を見る',()=>show());else{
