@@ -1,126 +1,24 @@
-<!doctype html>
-<html lang="ja">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>結彩町 | LUCKY ISLAND STUDIO</title>
-<meta name="description" content="LUCKY ISLAND STUDIOの公式ホームページ。結彩町を訪れ、漫画・音楽・ゲームなどの作品を探す。">
-<link rel="stylesheet" href="style.css?v=0.9.19">
-<link rel="stylesheet" href="fairy.css?v=0.9.19">
-<link rel="stylesheet" href="home.css?v=0.9.19">
-<link rel="stylesheet" href="music.css?v=0.9.19">
-<link rel="stylesheet" href="lab.css?v=0.9.19">
-<link rel="preload" as="image" href="backgrounds/exterior.webp">
-<link rel="stylesheet" href="wallet.css?v=0.9.19"><style>.shop-work-cover[src="gin-nana-line.png"]{aspect-ratio:auto;height:auto;max-height:none}</style><link rel="stylesheet" href="kaede.css?v=0.9.19"><link rel="stylesheet" href="makoto.css?v=0.9.19"><link rel="stylesheet" href="kanda.css?v=0.9.19"><style>
-#bag .meal-mute{display:block;margin:10px 0 0 auto;min-height:36px;padding:4px 13px;color:#d7ebdf;border:1px solid #aec9bc70;background:#152e2b;border-radius:24px;font-size:13px}
-.table18{isolation:isolate;position:relative;overflow:hidden;aspect-ratio:1.66;max-height:34dvh;width:100%;border-radius:15px;border:1px solid #b69968;margin:10px auto;background:#70492f}
-.back18{position:absolute;inset:-5%;width:110%;height:110%;object-fit:cover;filter:blur(3px) brightness(.94);z-index:-3}
-.night .back18{filter:blur(3px) brightness(.63) sepia(.2)}
-.table18:before{content:'';position:absolute;inset:0;z-index:-2;background:linear-gradient(120deg,#fff0b260,transparent 52%,#30160555)}
-.night:before{background:radial-gradient(ellipse at 50% 40%,#f8a03d4d,#160b2966)}
-.wood18{position:absolute;inset:62% 0 0;background:repeating-linear-gradient(178deg,#48250010 0 2px,#ffbd5d13 2px 4px,transparent 4px 10px),radial-gradient(ellipse at top,#dfaa67,#67341d);box-shadow:inset 0 2px #ffe4b4a6}
-#bag .plate18{background-color:transparent;position:absolute;left:50%;bottom:1%;height:85%;width:auto;margin:0;transform:translateX(-50%);filter:drop-shadow(0 9px 5px #230b0788);animation:serve18 .45s ease-out}
-.place18{position:absolute;top:8px;left:9px;padding:4px 9px;color:#fff0bd;background:#201811db;border-radius:6px;letter-spacing:.06em;font-size:11px}
-.steam18,.shine18{position:absolute;bottom:66%;left:47%;pointer-events:none;color:#fff8c6;font-size:24px;text-shadow:0 0 8px #f0af52;animation:shine18 2.1s infinite ease-in-out}
-.steam18{height:24%;width:6%;border-left:5px solid #fff9e2bd;border-radius:60%;filter:blur(3px);animation:steam18 2.7s infinite ease-out}
-.steam18.s0{left:40%;animation-delay:-1.6s}.steam18.s2{left:55%;animation-delay:-.9s}
-.shine18.s0{left:20%;bottom:42%;animation-delay:-1s}.shine18.s1{left:70%;bottom:71%}.shine18.s2{left:81%;bottom:28%;animation-delay:-.5s}
-.card18{display:flex;gap:12px;align-items:center;text-align:left;margin:12px 0;padding:12px;border:1px solid #e0bf8244;border-radius:12px;background:#102422b0}
-.face18{width:clamp(56px,16vw,78px);aspect-ratio:1;overflow:hidden;flex:none;border-radius:50%;background:linear-gradient(#efc98e,#906441);border:1px solid #f5ce92}
-.face18 img{width:152%;max-width:none;height:auto;margin:0 0 0 -26%;display:block}
-.copy18{font-size:14px;line-height:1.7}.copy18 strong{display:block;color:#ffda94;letter-spacing:.06em;margin-bottom:3px}
-@keyframes serve18{from{opacity:0;transform:translate(-50%,13%) scale(.9)}}
-@keyframes steam18{0%{opacity:0;transform:translate(0,45%)}28%{opacity:.9}100%{opacity:0;transform:translate(35%,-65%) scale(1.5)}}
-@keyframes shine18{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1.1)}}
-@media(prefers-reduced-motion:reduce){#bag .plate18,.steam18,.shine18{animation:none}}
-</style></head>
-<body>
-<main id="officialHome" class="official-home">
-  <header class="home-header">
-    <button class="home-icon" id="homeMenu" type="button" aria-label="メニュー"><span aria-hidden="true">☰</span></button>
-    <span class="home-wordmark">LUCKY ISLAND STUDIO</span>
-    <button class="home-icon" id="homeSearch" type="button" aria-label="コンテンツを検索"><span aria-hidden="true">⌕</span></button>
-  </header>
-  <div id="previewHome" class="local-preview" hidden><span>PC開発確認用（公開サイトには表示されません）</span><button id="previewHomeBtn" class="tool" type="button">11:00で確認</button><button id="fairyHomeBtn" class="tool" type="button" hidden>1月イベントを確認</button></div>
-  <section class="home-hero" id="homeHero" aria-labelledby="homeTitle">
-    <img src="backgrounds/exterior.webp" alt="結彩駅と桜並木の駅前広場" class="hero-photo" fetchpriority="high">
-    <div class="hero-shade"></div>
-    <div class="lc-pair"><button type="button" class="lc-button" aria-haspopup="dialog"><span>お財布</span><small></small></button><button class="bag-toggle" type="button" aria-label="バッグ・持ち物" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 8h16l1 13H3ZM8 11V7a4 4 0 0 1 8 0v4"/></svg></button></div><div class="hero-clock"><span id="homePeriod"></span> <time id="homeTime">--:--</time><small id="homeClockLabel">日本時間</small></div>
-    <div class="hero-content">
-      <h1 id="homeTitle">結彩町<span>YUSAI TOWN</span></h1>
-      <p>訪れるたびに、新しい発見がある街。</p>
-      <button type="button" id="visitTown" class="home-primary">結彩町を訪れる <span aria-hidden="true">›</span></button>
-      <button type="button" id="browseContents" class="home-secondary">コンテンツを探す <span aria-hidden="true">↓</span></button>
-    </div>
-  </section>
-  <section id="contents" class="home-section" aria-labelledby="contentsTitle">
-    <h2 id="contentsTitle" tabindex="-1">CONTENTS <span>作品・サービス</span></h2>
-    <div id="homeCards" class="home-cards"></div>
-  </section>
-  <section class="home-section home-news" aria-labelledby="newsTitle">
-    <h2 id="newsTitle" tabindex="-1">NEWS <span>最新情報</span></h2>
-    <article class="home-news-entry fairy-news" id="fairyNews" hidden><time>2027.01.01 — 01.31</time><strong>1月限定｜約束の木と光の歌</strong><p>正午〜13時、17時〜18時。ソングバード公園で不思議な出会いが待っています。</p><button id="fairyVisit" type="button" class="tool">ソングバード公園へ</button></article>
-    <div id="homeNews"></div>
-  </section>
-  <footer class="home-footer">
-    <nav class="lis-social" aria-label="公式ブログとInstagram"><strong>FOLLOW US</strong><div id="socialLinks"></div></nav>
-    <div class="home-footer-links"><button type="button" data-info="about">スタジオ紹介</button><button type="button" data-info="creators">クリエイター紹介</button><button type="button" data-info="contact">お問い合わせ</button></div>
-    <p>© 2026 LUCKY ISLAND STUDIO</p>
-    <small>YUSAI TOWN WEB EDITION 0.9.19 · 先行公開版</small>
-  </footer>
-</main>
-<main class="shell" id="townShell" hidden>
-<header class="top"><div class="brand"><div class="crest" aria-hidden="true">❋</div><div><h1>結彩町</h1><small>YUSAI TOWN</small></div></div><div class="lc-pair"><button type="button" class="lc-button" aria-haspopup="dialog"><span>お財布</span><small></small></button><button class="bag-toggle" type="button" aria-label="バッグ・持ち物" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 8h16l1 13H3ZM8 11V7a4 4 0 0 1 8 0v4"/></svg></button></div><div class="time"><span class="status" id="period"></span><strong id="clock">--:--</strong><small id="clockLabel">日本時間</small></div></header>
-<section class="world" aria-label="結彩町探索画面">
-<div class="scene" id="scene"><img id="background" alt="" decoding="async"><div class="tint"></div><div class="tree-light" aria-hidden="true"></div><div id="fairyBanner" class="fairy-banner" hidden></div><div class="loc"><small>現在地 / <span id="area"></span></small><strong id="location"></strong></div><span class="business" id="business" hidden></span><img id="meetingMia" alt="MIA" hidden><button type="button" id="npc" class="npc" aria-label="住人と話す" hidden><img id="npcArt" alt=""><span class="npc-name"><span id="npcName"></span> <span aria-hidden="true">◇</span></span></button><div id="hotspots" class="hotspots"></div><div id="eventStage" class="event-stage" aria-label="住人同士の会話イベント" hidden><div class="event-banner"><span id="eventTitle"></span><small id="eventProgress"></small></div><div id="eventLeft" class="event-person gaku"><img id="eventGaku" alt="GAKU"><span>GAKU</span></div><div id="eventRight" class="event-person sumire"><img id="eventSumire" alt="SUMIRE"><span>SUMIRE</span></div></div><div class="scene-hint">画面内の案内を選択して移動</div></div>
-<div class="console"><div class="dialog" aria-live="polite"><small id="speaker">案内</small><p id="message"></p></div><div class="commands" id="commands"></div></div>
-</section>
-<div class="tools"><nav aria-label="共通コマンド" class="toolbar"><button id="returnHome" class="tool">公式ホームページへ</button><button id="direct" class="tool accent">ダイレクト移動</button><button id="map" class="tool">街の案内</button><button id="previewTownBtn" class="tool" type="button" hidden>11:00で確認</button><button id="fairyTownBtn" class="tool" type="button" hidden>1月イベントを確認</button><button id="reset" class="tool">駅ホームに戻る</button></nav><span class="foot">© 2026 LUCKY ISLAND STUDIO · WEB EDITION 0.9.19 · 先行公開版</span></div>
-</main>
-<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><div class="modal-head"><h2 id="modalTitle"></h2><button class="close" id="close" aria-label="閉じる">×</button></div><div id="modalContent"></div></div></div>
-<aside class="music-dock" id="musicDock" hidden aria-label="LIS MUSIC STATION ミニプレイヤー">
-  <div class="dock-copy"><span>LIS MUSIC STATION</span><strong id="dockTrack">未選択</strong><small id="dockStatus" aria-live="polite"></small></div>
-  <div class="dock-controls"><audio id="stationAudio" controls preload="metadata" aria-label="音楽再生コントロール"></audio><button id="dockPlaylist" class="tool" type="button">曲一覧</button><button id="dockNext" class="tool" type="button">次の曲</button><button id="dockStop" class="tool" type="button">終了</button></div>
-</aside>
-<section id="labViewer" class="lab-viewer" role="dialog" aria-modal="true" aria-labelledby="labViewerTitle" hidden>
- <header class="lab-viewer-header"><div class="lab-viewer-copy"><small>LUCKY ISLAND STUDIO · 4F</small><strong id="labViewerTitle"></strong></div><nav aria-label="アプリ操作">
-  <a id="labNewTab" class="tool" target="_blank" rel="noopener noreferrer">別タブで開く</a>
-  <button id="labClose" class="tool lab-return" type="button">街・ホームに戻る</button>
- </nav></header>
- <iframe id="labFrame" title="LIS作品" src="about:blank" allow="fullscreen" allowfullscreen></iframe>
-</section>
-<div id="elevatorAnim" class="elevator-anim" role="status" aria-live="polite"><div class="elevator-sign"><strong id="elevatorFloor">1F</strong><small>エレベーター移動中</small></div></div>
-<script src="events/flower.js"></script>
-<script src="events-fairy.js?v=0.9.19"></script>
-<script src="lab-content.js?v=0.9.19"></script>
-<script src="shop-content.js?v=0.9.19"></script>
-<script src="social.js?v=0.9.19"></script>
-<script src="room-content.js?v=0.9.19"></script>
-<script src="game.js?v=0.9.19"></script>
-<script src="home-content.js?v=0.9.19"></script>
-<script src="gaku.js?v=0.9.19"></script>
-<script src="kaede-walk.js?v=0.9.19"></script>
-<script src="makoto.js?v=0.9.19"></script>
-<script src="chiaki-walk.js?v=0.9.19"></script>
-<script src="jyuri-walk.js?v=0.9.19"></script>
-<script src="tomohiro.js?v=0.9.19"></script>
-<script src="taiga.js?v=0.9.19"></script>
-<script src="kanda.js?v=0.9.19"></script>
-<script>HOME_CONTENT.news.unshift({date:"2026年12月21日",title:"町の住人に贈り物を届けよう",detail:"9つのお店に全36品。バッグからプレゼントを贈ったり、飲食店から差し入れを届けたりできます。♡ は相手の大好きな品です。"})</script>
-<script src="stories.js?v=0.9.19"></script>
-<script src="komorebi.js?v=0.9.19"></script>
-<script src="aoba.js?v=0.9.19"></script>
-<script src="walks16.js?v=0.9.19"></script>
-<script>HOME_CONTENT.news.unshift({date:'2026年12月21日',title:'心の距離 ｜ 住人からの手紙',detail:'何度も会いに行くと、挨拶やお礼の言葉が少しずつ変わります。贈り物と差し入れは合わせてひとりに1日1回。親しくなったらバッグに手紙が届くかも。'});HOME_CONTENT.news.unshift({date:'2026年12月21日',title:'町でひと休み ｜ ときどき、ふたりで',detail:'洋食屋ひだまり、Sucre d’AI、23:47 COFFEEの全11品。店内で味わうと、たまに住人が相席にやってきます。バッグの「お店と商品を見る」から無料で演出を試せます。'});HOME_CONTENT.news.sort((a,b)=>String(b.date).localeCompare(String(a.date),"ja",{numeric:true}))</script>
-<script src="encounter19.js?v=0.9.19"></script>
-<script src="home.js?v=0.9.19"></script>
-<script src="music.js?v=0.9.19"></script>
-<script src="lab.js?v=0.9.19"></script>
-<dialog id="bag" aria-labelledby="bagTitle"><header><div><small>YUSAI TOWN</small><h2 id="bagTitle">持ち物</h2></div><form method="dialog"><button aria-label="閉じる">×</button></form></header><div id="bagBody"></div></dialog>
-<dialog id="lcWallet" aria-labelledby="lcTitle">
- <div class="lc-seal" aria-hidden="true"></div>
- <h2 id="lcTitle">LUCKY COIN</h2>結彩町のお財布
- <output aria-label="所持金"></output>
- <p id="lcStatus" role="status"></p>
- <p class="lc-note">初回から毎日、訪れた日に50 LC。日本時間の午前0時に次の分を受け取れます。残高は繰り越されます。<br>このブラウザに自動保存されます。開くサイトや端末が変わると別のお財布になることがあります。サイトデータを消すと残高も消えます。課金・換金はできません。</p>
- <form method="dialog"><button>閉じる</button></form>
-</dialog><script src="wallet.js?v=0.9.19"></script></body></html>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LUCKY ISLAND STUDIO</title><meta name="description" content="福島県郡山市のクリエイティブスタジオ。写真、イラスト、漫画、映像、音楽、ゲームを届けます。"><script src="analytics.js" defer></script><style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}body{margin:0;color:#1d2b33;background:#fff;font:16px/1.8 "Yu Gothic UI","Hiragino Sans","Noto Sans JP",sans-serif}img{max-width:100%;display:block}a{color:#1f5673}.in{width:min(1120px,100% - 40px);margin:auto}
+header{position:sticky;top:0;z-index:5;background:#fffffff2;border-bottom:1px solid #dde4e8}header .in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:62px}header b{letter-spacing:.12em;white-space:nowrap}nav{display:flex;gap:22px;font-size:14px}nav a{color:#1d2b33;text-decoration:none}.go{background:#17384a;color:#fff;padding:7px 16px;border-radius:4px;white-space:nowrap;text-decoration:none;font-size:14px}
+.hero{background:#17384a;color:#fff}.hero .in{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:48px;padding:64px 0}.hero h1{font-size:clamp(33px,4.6vw,54px);line-height:1.18;letter-spacing:.03em;margin:0 0 18px}.hero p{margin:0 0 26px;max-width:32em}.hero img{border-radius:6px}.btns{display:flex;flex-wrap:wrap;gap:12px}.btn{display:inline-block;padding:12px 22px;border-radius:4px;text-decoration:none;font-weight:600;background:#e6c98f;color:#17282f}.btn.l{background:none;color:#fff;border:1px solid #ffffff90}
+section{padding:64px 0}.g{background:#f3f6f7}h2{font-size:27px;margin:0 0 20px;line-height:1.4}h3{font-size:18px;margin:38px 0 6px;display:flex;gap:10px;align-items:center}h3+p{margin:0 0 16px;color:#51636d;font-size:14px}
+.two{display:grid;grid-template-columns:300px 1fr;gap:48px;align-items:center}.two>img{background:#e6edf0;border-radius:6px;width:100%}ul.svc{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#d6dfe4;border:1px solid #d6dfe4}.svc li{background:#fff;padding:18px 20px}.svc b,.svc span{display:block}.svc span{font-size:14px;color:#51636d}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.shops{grid-template-columns:1fr 1fr;margin-bottom:20px}.card{background:#fff;border:1px solid #d6dfe4;border-radius:6px;overflow:hidden}.card img{width:100%;aspect-ratio:16/9;object-fit:cover}.card div{padding:16px 18px}.card h4{margin:8px 0 2px;font-size:16px}.card p{margin:0 0 6px;font-size:14px;color:#445660}.card a{font-size:14px;font-weight:600}
+.tag{display:inline-block;font-size:12px;font-weight:700;line-height:1;padding:5px 9px;border-radius:3px}.on{background:#d9efe3;color:#14573a}.dev{background:#fdeccb;color:#6f4700}.plan{background:#e4e3f5;color:#3f3a86}
+.town{background:linear-gradient(90deg,#10202ae8,#10202a70),url(img/town.webp) center/cover;color:#fff;padding:90px 0}.town p{max-width:30em;margin:0 0 24px}.sns{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.sns a{border:1px solid #d6dfe4;border-radius:6px;padding:12px 16px;text-decoration:none;font-size:14px;background:#fff}.sns b{display:block;color:#1d2b33}
+.contact{background:#17384a;color:#fff}.sub{margin:-10px 0 20px;color:#51636d}.txt{max-width:46em;margin-bottom:26px}.txt p{margin:0 0 14px}.card .now{border-top:1px solid #dde4e8;margin-top:12px;padding-top:10px}.now b{display:block;font-size:12px;color:#51636d}.note{margin:22px 0 0;padding:14px 18px;background:#f3f6f7;border-left:4px solid #17384a;font-size:15px}.lead{font-size:20px;font-weight:600;color:#e6c98f}.hero .lead{margin-bottom:12px}.hb{display:flex;gap:8px}.go.b{background:#e6c98f;color:#17282f;font-weight:600}dl{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;margin:16px 0 0}dt{font-weight:700}dd{margin:0}.ask{list-style:none;margin:24px 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;font-size:14px}.ask li{border:1px solid #ffffff50;border-radius:6px;padding:14px 16px}.ask b{display:block;font-size:16px;color:#e6c98f}.box{display:grid;grid-template-columns:1fr 1fr;gap:20px}.box>div{background:#ffffff14;border-radius:6px;padding:24px;display:flex;flex-direction:column;align-items:flex-start}.box b{font-size:18px}.box span{overflow-wrap:anywhere}.box p{font-size:14px;margin:10px 0 18px;flex:1}footer{padding:26px 0;font-size:13px;color:#51636d}
+@media(max-width:1000px){nav{display:none}}@media(max-width:800px){.box{grid-template-columns:1fr}.ask{grid-template-columns:1fr 1fr!important}.hero .in,.two{grid-template-columns:1fr;gap:28px}.hero .in{padding:40px 0}.two>img{max-width:240px;margin:auto}section{padding:46px 0}.cards,.sns,ul.svc{grid-template-columns:1fr 1fr;gap:12px}ul.svc{gap:1px}.card div{padding:12px}.town{padding:60px 0}}
+@media(max-width:480px){header .in{gap:8px;width:calc(100% - 24px)}.go{padding:7px 9px;font-size:12px}.box>div{padding:18px}dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:8px}.card h4{font-size:14px}.card p{font-size:13px;line-height:1.6}header b{font-size:13px;letter-spacing:.06em}}
+</style></head><body>
+<header><div class="in"><b>LUCKY ISLAND STUDIO</b><nav><a href="#about">スタジオ紹介</a><a href="#works">公開作品</a><a href="#apps">アプリ</a><a href="#region">地域支援</a><a href="#tech">技術開発</a><a href="#shop">ショップ・SNS</a></nav><span class="hb"><a class="go b" href="#contact">企業・団体の方へ</a><a class="go" href="town.html">結彩町へ</a></span></div></header>
+<div class="hero"><div class="in"><div><h1>FROM ZERO<br>TO INFINITY</h1><p class="lead">ゼロから、無限の可能性へ。</p><p>LUCKY ISLAND STUDIOは、福島県郡山市から写真、イラスト、漫画、映像、音楽、ゲームを届けるクリエイティブスタジオです。</p><div class="btns"><a class="btn" href="#works">公開作品を見る</a><a class="btn l" href="#contact">企業・団体の方へ</a></div></div><img src="img/hero.webp" alt="スタジオの創作空間のイメージ"></div></div>
+<section id="about"><div class="in"><div class="two"><img src="img/creator.webp" alt="Y0SH1T3RUのキャラクター"><div><h2>代表クリエイター Y0SH1T3RU</h2><p>LUCKY ISLAND STUDIOの企画と制作を担当しています。</p><dl><dt>制作理念</dt><dd>FROM ZERO TO INFINITY — ゼロから、無限の可能性へ。</dd><dt>活動拠点</dt><dd>福島県郡山市</dd></dl></div></div><ul class="svc"><li><b>写真</b><span>撮影・写真作品</span></li><li><b>イラスト</b><span>キャラクター・一枚絵</span></li><li><b>漫画</b><span>日常コメディ・物語</span></li><li><b>映像</b><span>ミュージックビデオ・記録映像</span></li><li><b>音楽</b><span>オリジナル楽曲</span></li><li><b>アプリ・ゲーム</b><span>ブラウザーで動く作品・ツール</span></li></ul></div></section>
+<section id="works" class="g"><div class="in"><h2>公開作品</h2><h3><span class="tag on">公開中</span>今すぐ楽しめる作品</h3><p>ゲームは、スマートフォンとPCのブラウザーで無料で遊べます。</p><div class="cards"><article class="card"><img src="img/gin.webp" alt="" loading="lazy"><div><span class="tag on">公開中</span><h4>GIN &amp; NANA CATCH</h4><p>液晶ゲーム風のキャッチゲーム</p><a href="lab-gin-nana-catch.html" target="_blank" rel="noopener">遊ぶ ↗</a></div></article><article class="card"><img src="img/camera.webp" alt="" loading="lazy"><div><span class="tag on">公開中</span><h4>CAMERA PANIC</h4><p>動物を撮影するシャッターゲーム</p><a href="lab-camera-panic.html" target="_blank" rel="noopener">遊ぶ ↗</a></div></article><article class="card"><img src="img/tower.webp" alt="" loading="lazy"><div><span class="tag on">公開中</span><h4>TOWER JUMP</h4><p>板に飛び乗って積み上げるアクション</p><a href="lab-tower-jump.html" target="_blank" rel="noopener">遊ぶ ↗</a></div></article><article class="card"><img src="img/reversi.webp" alt="" loading="lazy"><div><span class="tag on">公開中</span><h4>PARUPUNTE!! リバーシ</h4><p>仲間たちと対戦するリバーシ。2人対戦もできます</p><a href="games/reversi/index.html" target="_blank" rel="noopener">遊ぶ ↗</a></div></article><article class="card"><img src="img/gomoku.webp" alt="" loading="lazy"><div><span class="tag on">公開中</span><h4>PARUPUNTE!! 五目並べ</h4><p>先に5つ並べたら勝ち。2人対戦もできます</p><a href="games/gomoku/index.html" target="_blank" rel="noopener">遊ぶ ↗</a></div></article><article class="card"><img src="img/escape.webp" alt="" loading="lazy"><div><span class="tag on">公開中</span><h4>PARUPUNTE ESCAPE(体験版)</h4><p>深夜のカフェを舞台にした謎解き</p><a href="lab-escape.html" target="_blank" rel="noopener">遊ぶ ↗</a></div></article><article class="card"><img src="img/music.webp" alt="" loading="lazy"><div><span class="tag on">公開中</span><h4>オリジナル楽曲</h4><p>結彩町の音楽スタジオで3曲を公開</p><a href="town.html" target="_blank" rel="noopener">結彩町で聴く ↗</a></div></article><article class="card"><img src="img/comic.webp" alt="" loading="lazy"><div><span class="tag on">公開中</span><h4>PARUPUNTE!!</h4><p>クリエイターズカフェの日常を描く漫画</p><a href="https://note.com/y0sh1t3ru/m/m82fecf3332ae" target="_blank" rel="noopener">noteで読む ↗</a></div></article></div><h3><span class="tag dev">開発中</span>制作中の作品</h3><p>内容や名称は変わることがあります。</p><div class="cards"><article class="card"><div><span class="tag dev">開発中</span><h4>会津三縁起</h4><p>会津を舞台にした推理アドベンチャーゲーム</p></div></article></div></div></section>
+<section id="apps"><div class="in"><h2>一般向けアプリ</h2><p class="sub">どなたでも無料で使えるアプリです。</p><div class="cards"><article class="card"><img src="img/navi.webp" alt="" loading="lazy"><div><span class="tag on">公開中</span><h4>LIS PHOTO NAVI Ver.1.0</h4><p>撮影設定の目安や用語を調べる写真ツール</p><a href="lab-photo-navi.html" target="_blank" rel="noopener">使う ↗</a></div></article></div></div></section>
+<section id="region" class="g"><div class="in"><h2>地域支援事業</h2><p class="sub">作品づくりを通じて、地域の魅力を伝える取り組みです。</p><div class="cards"><article class="card"><div><span class="tag on">公開中</span><h4>会津知っテル？</h4><p>会津の歴史と民俗を紹介する読み物</p><a href="https://note.com/luckyisland_st/m/ma625faf341cf" target="_blank" rel="noopener">noteで読む ↗</a></div></article><article class="card"><div><span class="tag plan">将来構想</span><h4>地域活性化・観光支援</h4><p>物語、キャラクター、ゲームで、地域を訪れるきっかけを作る構想</p></div></article></div></div></section>
+<section id="tech"><div class="in"><h2>独自の制作環境・技術開発</h2><div class="txt"><p>LUCKY ISLAND STUDIOでは、オリジナル作品の制作を支える独自のソフトウェアや制作エンジン、AIアシスタントの開発にも取り組んでいます。</p><p>これらのソフト・エンジンを活用し、イラスト、漫画、写真、映像、ゲームなど、さまざまなデジタルコンテンツを制作していきます。</p><p>制作環境そのものを進化させることで、作品の品質向上、制作工程の効率化、新しい表現方法の実現を目指しています。</p></div><div class="cards"><article class="card"><div><span class="tag dev">開発中</span><h4>LIS BD STUDIO 2027</h4><p>漫画を制作するソフト</p><p class="now"><b>現在の状況</b>Ver.0.4。機能を追加しながら開発中</p></div></article><article class="card"><div><span class="tag dev">開発中</span><h4>LIS PHOTO STUDIO 2027</h4><p>写真を編集するソフト</p><p class="now"><b>現在の状況</b>Ver.0.5.1。機能を追加しながら開発中</p></div></article><article class="card"><div><span class="tag dev">開発中</span><h4>LIS ASSET MANAGER 2027</h4><p>制作素材を整理、検索するソフト</p><p class="now"><b>現在の状況</b>Ver.1.0。基本機能ができ、動作を確認中</p></div></article><article class="card"><div><span class="tag dev">開発中</span><h4>LIS ILLUSTRATION ENGINE 2027</h4><p>オリジナルキャラクターの場面を組み立てるエンジン</p><p class="now"><b>現在の状況</b>試作版で技術検証を行い、次の開発を準備中</p></div></article><article class="card"><div><span class="tag dev">開発中</span><h4>LIA</h4><p>PCの中で動く、スタジオ専用のAIアシスタント</p><p class="now"><b>現在の状況</b>Ver.1.13。試用しながら改良中</p></div></article><article class="card"><div><span class="tag plan">将来構想</span><h4>LIS MYSTERY ENGINE</h4><p>推理アドベンチャーゲームを制作するエンジン</p><p class="now"><b>現在の状況</b>構想と技術調査の段階</p></div></article></div><p class="note">なお、これらは主にスタジオ内部での利用を目的としており、一般販売を前提としたものではありません。</p></div></section>
+<div class="town"><div class="in"><h2>結彩町</h2><p>作品と住人に出会える、LUCKY ISLAND STUDIOの仮想の町。時間や季節で変わる街を歩き、ゲームや音楽を楽しめます。</p><a class="btn" href="town.html">結彩町に入る</a></div></div>
+<section id="shop" class="g"><div class="in"><h2>ショップ・公式SNS</h2><div class="cards shops"><article class="card"><img src="img/stores.webp" alt="" loading="lazy"><div><span class="tag on">公開中</span><h4>STORES</h4><p>楽曲、写真、イラストなどのデジタル作品</p><a href="https://luckyislandstudio.stores.jp" target="_blank" rel="noopener">ショップを開く ↗</a></div></article><article class="card"><img src="img/suzuri.webp" alt="" loading="lazy"><div><span class="tag on">公開中</span><h4>SUZURI</h4><p>Tシャツ、トートバッグ、マグカップなどのグッズ</p><a href="https://suzuri.jp/LUCKY-ISLAND-STUDIO" target="_blank" rel="noopener">ショップを開く ↗</a></div></article></div><div class="sns"><a href="https://www.instagram.com/lucky.island.studio/" target="_blank" rel="noopener"><b>Instagram</b>スタジオ ↗</a><a href="https://www.instagram.com/y0sh1t3ru/" target="_blank" rel="noopener"><b>Instagram</b>Y0SH1T3RU ↗</a><a href="https://www.youtube.com/@luckyislandstudio" target="_blank" rel="noopener"><b>YouTube</b>公式チャンネル ↗</a><a href="https://note.com/luckyisland_st" target="_blank" rel="noopener"><b>note</b>公式ブログ ↗</a><a href="https://note.com/y0sh1t3ru" target="_blank" rel="noopener"><b>note</b>Y0SH1T3RU ↗</a><a href="https://lin.ee/Q7GVP0g" target="_blank" rel="noopener"><b>LINE</b>公式アカウント ↗</a></div></div></section>
+<section id="contact" class="contact"><div class="in"><h2>企業・団体のお問い合わせ窓口</h2><p>企業、商工会議所、自治体、観光関連団体の方からのご相談を受け付けています。</p><ul class="ask"><li><b>制作のご依頼</b>写真、イラスト、漫画、映像、音楽</li><li><b>アプリ・ゲーム</b>企画、制作のご相談</li><li><b>地域・観光</b>地域活性化、観光支援の共同企画</li><li><b>取材・その他</b>取材、掲載、作品の利用</li></ul><div class="box"><div><b>メール</b><span>lucky.island.studio.2023@gmail.com</span><p>会社・団体名、お名前、ご相談の内容、希望の時期をお書きください。ボタンを押すと、記入欄の入ったメールが開きます。</p><a class="btn" href="mailto:lucky.island.studio.2023@gmail.com?subject=%E3%80%90%E4%BC%81%E6%A5%AD%E3%83%BB%E5%9B%A3%E4%BD%93%E3%80%91%E3%81%94%E7%9B%B8%E8%AB%87&amp;body=%E4%BC%9A%E7%A4%BE%E3%83%BB%E5%9B%A3%E4%BD%93%E5%90%8D%EF%BC%9A%0D%0A%E3%81%8A%E5%90%8D%E5%89%8D%EF%BC%9A%0D%0A%E3%81%94%E7%9B%B8%E8%AB%87%E3%81%AE%E5%86%85%E5%AE%B9%EF%BC%9A%0D%0A%E5%B8%8C%E6%9C%9B%E3%81%AE%E6%99%82%E6%9C%9F%EF%BC%9A%0D%0A%E3%81%94%E8%BF%94%E4%BF%A1%E5%85%88%EF%BC%9A%0D%0A">メールで相談する</a></div><div><b>公式LINE</b><span>LUCKY ISLAND STUDIO</span><p>友だちに追加して、トークからご相談ください。</p><a class="btn l" href="https://lin.ee/Q7GVP0g" target="_blank" rel="noopener">LINEで相談する</a></div></div></div></section>
+<footer><div class="in">LUCKY ISLAND STUDIO ／ 福島県郡山市<br><a href="privacy.html">プライバシーポリシー</a><br>© 2027 LUCKY ISLAND STUDIO</div></footer></body></html>
