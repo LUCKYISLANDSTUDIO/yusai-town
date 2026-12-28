@@ -1,0 +1,118 @@
+// 公式HPの共通部品。site-data.js の内容を画面に出し、受付中のものだけフォームを開く。
+// 入力した内容は、保存も自動送信もしない。文面を組み立てて、利用者のメールやLINEへ渡すだけ。
+(() => {
+  const $ = (s, r = document) => [...r.querySelectorAll(s)];
+  const el = (tag, attr = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attr)) if (v === true) e.setAttribute(k, ""); else if (v !== false && v != null) e.setAttribute(k, v); e.append(...kids.filter(k => k != null)); return e; };
+
+  // メニュー(スマートフォン)
+  const btn = document.getElementById("menuBtn"), nav = document.getElementById("menu");
+  if (btn && nav) {
+    const set = v => { nav.classList.toggle("open", v); btn.setAttribute("aria-expanded", v); };
+    btn.addEventListener("click", () => set(!nav.classList.contains("open")));
+    nav.addEventListener("click", e => { if (e.target.closest("a")) set(false); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && nav.classList.contains("open")) { set(false); btn.focus(); } });
+  }
+  // Googleサイトなどに埋め込まれたとき: 見出しを隠し、別の画面で開く案内を出す
+  let framed = true; try { framed = self !== top; } catch {}
+  if (framed && document.body.dataset.page) {
+    document.documentElement.classList.add("embed");
+    document.body.prepend(el("p", { class: "embedbar" }, el("a", { href: location.pathname, target: "_blank", rel: "noopener" }, "公式ホームページで開く ↗")));
+    for (const a of $("a[href]")) if (!a.getAttribute("href").startsWith("#") && a.protocol !== "mailto:") { a.target = "_blank"; a.rel = "noopener"; }
+  }
+
+  const D = window.LIS_DATA; if (!D) return;       // 設定ファイルに書き間違いがあるときは、HTMLに書いてある「準備中」のまま
+  const local = ["127.0.0.1", "localhost", "[::1]", ""].includes(location.hostname);          // このPCの中での確認
+  const trial = local && new URLSearchParams(location.search).get("preview") === "open";       // 受付後の見え方の確認。公開中のHPでは働かない
+  const OPEN = ["受付中", "募集中", "参加希望受付中"], ALL = [...OPEN, "準備中", "受付停止中"];
+  const list = v => Array.isArray(v) ? v.filter(Boolean) : [], done = t => !!(t && t.確認済み === true && String(t.内容 || "").trim());
+  const terms = D.撮影の条件 || {}, NEED = ["料金と税区分", "交通費と追加料金", "キャンセル規定", "納品", "個人情報と肖像権"];
+  const com = D.コミュニティ || {}, dig = D.デジタル相談室 || {}, fixed = g => list(g.日程).some(x => x.日時 && x.会場);
+  const lacks = { 撮影: NEED.filter(k => !done(terms[k])), コミュニティ: ["参加条件", "規約"].filter(k => !done(com[k])), デジタル相談室: [], お問い合わせ: [] };
+  const priceOK = done(terms.料金と税区分);
+
+  // 実際に使う状態。条件の確認が残っていれば開かない
+  const state = (group, raw) => {
+    if (trial) return group === "コミュニティ" || group === "デジタル相談室" ? "参加希望受付中" : "受付中";
+    let s = ALL.includes(raw) ? raw : "準備中";
+    if (OPEN.includes(s) && lacks[group].length) s = "準備中";
+    if ((group === "コミュニティ" && !fixed(com) || group === "デジタル相談室" && !fixed(dig)) && OPEN.includes(s)) s = "参加希望受付中";
+    return s;
+  };
+  const shown = Object.entries(D.撮影 || {}).flatMap(([part, a]) => list(a).filter(x => x.表示 !== false).map(x => ({ ...x, part, now: state("撮影", x.状態) })));
+  const openShots = shown.filter(x => OPEN.includes(x.now));
+  const group = {
+    撮影: openShots.length ? openShots[0].now : shown.length && shown.every(x => x.now === "受付停止中") ? "受付停止中" : "準備中",
+    コミュニティ: state("コミュニティ", com.状態), デジタル相談室: state("デジタル相談室", dig.状態), お問い合わせ: state("お問い合わせ", (D.お問い合わせ || {}).状態),
+  };
+  const tag = s => el("span", { class: "tag " + (OPEN.includes(s) ? "on" : s === "受付停止中" ? "stop" : "dev") }, s);
+  for (const e of $("[data-status]")) e.replaceChildren(tag(group[e.dataset.status] || "準備中"));
+
+  // 料金表
+  const price = x => { const p = String(x.料金 || ""); if (!priceOK && (!local || !p)) return "確認中"; if (!p) return "受付開始時にご案内"; return p + (priceOK && /円/.test(p) ? `(${terms.料金と税区分.内容})` : ""); };
+  for (const box of $("[data-services]")) {
+    const rows = shown.filter(x => x.part === box.dataset.services);
+    box.replaceChildren(el("table", { class: "price" }, el("thead", {}, el("tr", {}, ...["サービス", "基本料金", "撮影・納品内容", "受付状況"].map(t => el("th", { scope: "col" }, t)))),
+      el("tbody", {}, ...rows.map(x => { const can = OPEN.includes(x.now); let b = null; if (can) { b = el("a", { href: "#form", class: "pick" }, "依頼する"); b.addEventListener("click", () => { const s = document.getElementById("f-service"); if (s) s.value = x.名前; }); }
+        return el("tr", {}, el("th", { scope: "row" }, x.名前), el("td", { "data-l": "基本料金" }, price(x)), el("td", { "data-l": "内容" }, x.内容 || "受付開始時にご案内"), el("td", { "data-l": "受付状況" }, tag(x.now), b)); }))));
+  }
+  // 条件と規約。確認前の案は、このPCの中でだけ見える
+  const put = (e, t, wait) => { if (done(t)) e.replaceChildren(t.内容); else if (local && t && t.内容) e.replaceChildren(el("span", { class: "draft" }, "案・確認待ち"), t.内容); else e.textContent = wait; };
+  for (const e of $("[data-term]")) put(e, terms[e.dataset.term], "内容を確認しています。受付開始までに、このページに掲載します。");
+  for (const e of $("[data-com]")) put(e, com[e.dataset.com], "内容を確認しています。募集開始までに、このページに掲載します。");
+  for (const e of $("[data-fee]")) e.textContent = dig.参加料金 || "決まり次第、お知らせします。";
+  // 日程、活動報告、ギャラリー
+  for (const e of $("[data-schedule]")) { const a = list((e.dataset.schedule === "コミュニティ" ? com : dig).日程); if (a.length) e.replaceChildren(...a.map(x => el("div", { class: "item" }, el("b", {}, x.日時 || "日時は調整中"), el("span", {}, `会場: ${x.会場 || "調整中"}`), el("span", {}, x.内容 || "")))); }
+  for (const e of $("[data-reports]")) { const a = list(com.活動報告); if (a.length) e.replaceChildren(...a.map(x => el("div", { class: "item" }, el("small", {}, x.日付 || ""), el("b", {}, x.題名 || ""), el("span", {}, x.内容 || "")))); }
+  for (const e of $("[data-gallery]")) { const a = list(D.ギャラリー).filter(x => x.掲載許可 === true && x.画像); if (a.length) { e.className = "gallery"; e.replaceChildren(...a.map(x => el("figure", {}, el("img", { src: x.画像, alt: x.説明 || "", loading: "lazy" }), el("figcaption", {}, x.説明 || "")))); } }
+
+  // フォーム。種類: text email tel area select checks agree
+  const contact = D.連絡先 || {}, NAME = ["name", "お名前", "text", { need: 1, auto: "name" }], MAIL = ["mail", "返信先のメールアドレス", "email", { need: 1, auto: "email" }];
+  const AGREE = ["agree", "", "agree", { need: 1, text: "プライバシーポリシーを読み、返信と対応のために情報を使うことに同意します", link: 1 }];
+  const FORMS = {
+    撮影: { title: "撮影のご依頼", fields: [["service", "希望するサービス", "select", { need: 1, opt: openShots.map(x => x.名前) }], NAME, MAIL, ["tel", "電話番号", "tel", { auto: "tel" }], ["place", "撮影したい場所(市町村、施設名)", "text", { need: 1 }], ["date", "希望する日時(第1〜第3希望)", "area", { need: 1, rows: 3 }], ["people", "撮影する人数、品数など", "text"], ["child", "18歳未満の方の撮影", "select", { need: 1, opt: ["なし", "あり(保護者の同意を得ています)", "あり(保護者の同意はこれから確認します)"] }], ["venue", "学校、施設、イベントでの撮影許可", "select", { need: 1, opt: ["該当しない", "許可を得ている", "これから確認する"] }], ["note", "ご要望、ご事情など", "area"],
+      ["publish", "写真や映像をHP・SNSに載せること", "select", { need: 1, opt: ["許可しない", "作品を見てから決める"], help: "撮影への同意とは別の確認です。" }], ["shoot", "", "agree", { need: 1, text: "写る方全員の、撮影への同意を確認します" }], AGREE] },
+    コミュニティ: { title: "LIS CREATORS COMMUNITY 参加希望", fields: [["name", "お名前または活動名", "text", { need: 1, auto: "nickname" }], MAIL, ["age", "年齢の区分", "select", { need: 1, opt: ["18歳以上", "18歳未満(保護者の同意を得ています)"] }], ["genre", "興味のある分野", "checks", { opt: ["写真", "イラスト", "漫画", "音楽", "映像", "AI", "アプリ制作", "そのほか"] }], ["exp", "創作の経験", "select", { opt: ["これから始めたい", "趣味で活動している", "仕事にしている"] }], ["days", "参加しやすい曜日と時間", "text"], ["note", "やってみたいこと、質問など", "area"], ["rule", "", "agree", { need: 1, text: "参加条件と規約を読み、同意します" }], AGREE] },
+    デジタル相談室: { title: "LIS デジタル相談室 参加希望", fields: [NAME, MAIL, ["topic", "相談したいこと", "checks", { opt: ["パソコンの基本操作", "スマートフォンの基本操作", "インターネット・メール・LINE", "写真整理・画像編集", "AIの使い方", "SNS・ブログ", "そのほか"] }], ["device", "お持ちになる機器(例: iPhone、Windowsのパソコン)", "text"], ["days", "参加しやすい曜日と時間", "text"], ["note", "困っていること", "area", { help: "パスワードや暗証番号は書かないでください。" }], AGREE] },
+    お問い合わせ: { title: "お問い合わせ", fields: [["kind", "お問い合わせの種類", "select", { need: 1, opt: ["企業・団体からのご相談", "撮影についての質問", "アプリ・ゲームについて", "地域・観光の企画", "取材・掲載・作品の利用", "そのほか"] }], ["org", "会社・団体名", "text", { auto: "organization" }], NAME, MAIL, ["note", "お問い合わせの内容", "area", { need: 1 }], AGREE] },
+  };
+  const mailURL = (sub, body) => `mailto:${contact.メール}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body.replace(/\n/g, "\r\n"))}`;
+  const copy = async (ta, say) => { let ok = false; try { await navigator.clipboard.writeText(ta.value); ok = true; } catch { ta.focus(); ta.select(); try { ok = document.execCommand("copy"); } catch {} } say.textContent = ok ? "コピーしました。" : "コピーできませんでした。上の文章を長押し、または選択してコピーしてください。"; };
+
+  function build(box, key) {
+    const F = FORMS[key], out = (D.外部フォーム || {})[key];
+    if (/^https:\/\//.test(out || "")) return box.replaceChildren(el("p", {}, "下のボタンから、専用のフォームを開いてお送りください。"), el("a", { class: "btn", href: out, target: "_blank", rel: "noopener" }, "フォームを開く ↗"));
+    const form = el("form", { class: "form", autocomplete: "on" }), get = [];
+    for (const [id, label, type, o = {}] of F.fields) {
+      const fid = "f-" + id, must = o.need ? el("em", {}, "必須") : null, help = o.help ? el("small", { id: fid + "-h" }, o.help) : null; let c;
+      if (type === "agree") { c = el("input", { type: "checkbox", id: fid, required: !!o.need }); form.append(el("div", { class: "agree" }, c, el("label", { for: fid }, o.text), o.link ? el("a", { href: "privacy.html", target: "_blank", rel: "noopener" }, "プライバシーポリシー") : null)); get.push(() => [o.text, c.checked ? "はい" : "いいえ"]); continue; }
+      if (type === "checks") { const cs = o.opt.map((t, i) => [t, el("input", { type: "checkbox", id: fid + i })]); form.append(el("fieldset", {}, el("legend", {}, label), ...cs.map(([t, i]) => el("label", {}, i, t)))); get.push(() => [label, cs.filter(x => x[1].checked).map(x => x[0]).join("、")]); continue; }
+      const at = { id: fid, required: !!o.need, autocomplete: o.auto, "aria-describedby": help && fid + "-h" };
+      if (type === "select") c = el("select", at, el("option", { value: "" }, "選んでください"), ...o.opt.map(t => el("option", { value: t }, t)));
+      else if (type === "area") c = el("textarea", { ...at, rows: o.rows || 5, maxlength: 2000 });
+      else c = el("input", { ...at, type, maxlength: 200 });
+      form.append(el("div", { class: "field" }, el("label", { for: fid }, label, must), c, help)); get.push(() => [label, c.value.trim()]);
+    }
+    form.append(el("button", { class: "btn", type: "submit" }, "送る内容を確認する"), el("p", { class: "hint" }, "この時点では、まだ送信されません。入力した内容は、このホームページには保存されません。"));
+    const res = el("div", { class: "result", tabindex: "-1", hidden: true }), sub = `【${F.title}】LIS公式HP`;
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      for (const c of $("input[required]:not([type=checkbox]),textarea[required]", form)) if (!c.value.trim()) { c.value = ""; return c.reportValidity(); }
+      const body = `${F.title}\n\n` + get.map(f => f()).map(([k, v]) => `■ ${k}\n${v || "(記入なし)"}`).join("\n\n") + "\n";
+      let url = mailURL(sub, body); const long = url.length > 1900; if (long) url = mailURL(sub, "(コピーした内容を、ここに貼り付けてください)\n");
+      const ta = el("textarea", { readonly: true, rows: 12, "aria-label": "送る内容" }), say = el("p", { role: "status" }), cp = el("button", { type: "button", class: "btn" }, long ? "1. 内容をコピーする" : "内容をコピーする"), back = el("button", { type: "button", class: "btn l" }, "入力に戻る"); ta.value = body;
+      cp.addEventListener("click", () => copy(ta, say)); back.addEventListener("click", () => { res.hidden = true; form.hidden = false; form.querySelector("input,select").focus(); });
+      res.replaceChildren(el("h3", {}, "まだ送信されていません"), el("p", {}, long ? "内容が長いため、先に「内容をコピーする」を押し、開いたメールに貼り付けて送信してください。" : "内容を確認し、メールかLINEで送ってください。メールは、開いた画面で送信ボタンを押すと届きます。"), ta,
+        el("div", { class: "btns" }, long ? cp : null, el("a", { class: "btn", href: url }, long ? "2. メールアプリを開く" : "メールアプリで送る"), long ? null : cp, el("a", { class: "btn", href: contact.LINE, target: "_blank", rel: "noopener" }, "LINEを開く(コピーして貼り付け)"), back), say,
+        el("p", { class: "hint" }, `メールアプリが開かないときは、内容をコピーして ${contact.メール} へお送りください。`), key === "お問い合わせ" ? null : el("p", { class: "hint" }, "送信だけでは、ご予約やご参加は確定しません。当スタジオからの返信をもって、次のご案内をします。"));
+      form.hidden = true; res.hidden = false; res.focus(); res.scrollIntoView({ block: "start" });
+    });
+    box.replaceChildren(form, res);
+  }
+  for (const box of $("[data-form]")) { const k = box.dataset.form; if (FORMS[k] && OPEN.includes(group[k])) build(box, k); else if (group[k] === "受付停止中") box.replaceChildren(el("p", { class: "note" }, "現在、受付を停止しています。再開するときは、このページでお知らせします。")); }
+
+  // このPCの中での確認のときだけ、残っている確認事項を出す
+  if (local && document.body.dataset.page) {
+    const k = { photo: "撮影", community: "コミュニティ" }[document.body.dataset.page], left = k ? lacks[k] : [];
+    document.body.append(el("div", { class: "localbar" }, trial ? "このPCだけの表示: 受付を開始した後の見え方です。" : "このPCだけの表示" + (left.length ? `: 確認待ち ${left.join("、")}` : ": 確認待ちはありません") + "。", el("a", { href: trial ? location.pathname : "?preview=open" }, trial ? "今の状態に戻す" : "受付後の見え方を試す")));
+  }
+})();
