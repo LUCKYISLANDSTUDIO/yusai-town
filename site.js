@@ -23,7 +23,7 @@
   const D = window.LIS_DATA; if (!D) return;       // 設定ファイルに書き間違いがあるときは、HTMLに書いてある「準備中」のまま
   const local = ["127.0.0.1", "localhost", "[::1]", ""].includes(location.hostname);          // このPCの中での確認
   const trial = local && new URLSearchParams(location.search).get("preview") === "open";       // 受付後の見え方の確認。公開中のHPでは働かない
-  const OPEN = ["受付中", "募集中", "参加希望受付中"], ALL = [...OPEN, "準備中", "受付停止中"];
+  const OPEN = ["受付中", "募集中", "参加希望受付中", "参加希望者募集中"], ALL = [...OPEN, "準備中", "受付停止中"];
   const list = v => Array.isArray(v) ? v.filter(Boolean) : [], has = t => !!(t && (String(t.内容 || "").trim() || list(t.項目).length)), done = t => has(t) && t.確認済み === true;
   const terms = D.撮影の条件 || {}, NEED = ["料金と税区分", "消費税の案内", "契約条件と事業者情報", "交通費と追加料金", "キャンセル規定", "納品", "個人情報と肖像権"];
   const com = D.コミュニティ || {}, dig = D.デジタル相談室 || {}, fixed = g => list(g.日程).some(x => x.日時 && x.会場);
@@ -34,10 +34,10 @@
 
   // 実際に使う状態。条件の確認が残っていれば開かない
   const state = (group, raw) => {
-    if (trial) return group === "コミュニティ" || group === "デジタル相談室" ? "参加希望受付中" : "受付中";
+    if (trial) return group === "コミュニティ" || group === "デジタル相談室" ? "参加希望者募集中" : "受付中";
     let s = ALL.includes(raw) ? raw : "準備中";
     if (OPEN.includes(s) && lacks[group].length) s = "準備中";
-    if ((group === "コミュニティ" && !fixed(com) || group === "デジタル相談室" && !fixed(dig)) && OPEN.includes(s)) s = "参加希望受付中";
+    if ((group === "コミュニティ" && !fixed(com) || group === "デジタル相談室" && !fixed(dig)) && OPEN.includes(s) && s !== "参加希望者募集中") s = "参加希望受付中";
     return s;
   };
   const shown = Object.entries(D.撮影 || {}).flatMap(([part, a]) => list(a).filter(x => x.表示 !== false).map(x => ({ ...x, part, now: state("撮影", x.状態) })));
@@ -76,12 +76,12 @@
 
   // フォーム。種類: text email tel area select checks agree
   const contact = D.連絡先 || {}, NAME = ["name", "お名前", "text", { need: 1, auto: "name" }], MAIL = ["mail", "返信先のメールアドレス", "email", { need: 1, auto: "email" }];
-  const AGREE = ["agree", "", "agree", { need: 1, text: "プライバシーポリシーを読み、返信と対応のために情報を使うことに同意します", link: 1 }];
-  const RULE = ["rule", "", "agree", { need: 1, text: "参加条件と地域活動共通規約を読み、同意します" }];
+  const AGREE = ["agree", "プライバシーポリシーへの同意", "agree", { need: 1, text: "プライバシーポリシーを読み、返信と対応のために情報を使うことに同意します", link: 1 }];
+  const RULE = ["rule", "参加条件と規約への同意", "agree", { need: 1, text: "参加条件と地域活動共通規約を読み、同意します" }];
   const FORMS = {
     撮影: { title: "撮影のご依頼", fields: [["service", "希望するサービス", "select", { need: 1, opt: openShots.map(x => x.名前) }], NAME, MAIL, ["tel", "電話番号", "tel", { auto: "tel" }], ["place", "撮影したい場所(市町村、施設名)", "text", { need: 1 }], ["date", "希望する日時(第1〜第3希望)", "area", { need: 1, rows: 3 }], ["people", "撮影する人数、品数など", "text"], ["child", "18歳未満の方の撮影", "select", { need: 1, opt: ["なし", "あり(保護者の同意を得ています)", "あり(保護者の同意はこれから確認します)"] }], ["venue", "学校、施設、イベントでの撮影許可", "select", { need: 1, opt: ["該当しない", "許可を得ている", "これから確認する"] }], ["note", "ご要望、ご事情など", "area"],
-      ["publish", "写真や映像をHP・SNSに載せること", "select", { need: 1, opt: ["許可しない", "作品を見てから決める"], help: "撮影への同意とは別の確認です。" }], ["shoot", "", "agree", { need: 1, text: "写る方全員の、撮影への同意を確認します" }], AGREE] },
-    コミュニティ: { title: "LIS CREATORS COMMUNITY 参加希望", fields: [["name", "お名前または活動名", "text", { need: 1, auto: "nickname" }], MAIL, ["genre", "興味のある分野", "checks", { opt: ["写真", "映像", "イラスト", "漫画", "音楽", "AI", "アプリ制作", "ゲーム制作", "作品の交流", "地域貢献活動", "そのほか"] }], ["exp", "創作の経験", "select", { opt: ["これから始めたい", "趣味で活動している", "仕事にしている"] }], ["days", "参加しやすい曜日と時間", "text"], ["note", "やってみたいこと、質問など", "area"], ["age", "", "agree", { need: 1, text: "18歳以上です" }], RULE, AGREE] },
+      ["publish", "写真や映像をHP・SNSに載せること", "select", { need: 1, opt: ["許可しない", "作品を見てから決める"], help: "撮影への同意とは別の確認です。" }], ["shoot", "写る方全員の撮影への同意", "agree", { need: 1, text: "写る方全員の、撮影への同意を確認します" }], AGREE] },
+    コミュニティ: { title: "LIS CREATORS COMMUNITY 参加希望", fields: [["name", "お名前または活動名", "text", { need: 1, auto: "nickname" }], MAIL, ["genre", "興味のある分野", "checks", { opt: ["写真", "映像", "イラスト", "漫画", "音楽", "AI", "アプリ制作", "ゲーム制作", "作品の交流", "地域貢献活動", "そのほか"] }], ["exp", "創作の経験", "select", { opt: ["これから始めたい", "趣味で活動している", "仕事にしている"] }], ["days", "参加しやすい曜日と時間", "text"], ["note", "やってみたいこと、質問など", "area"], ["age", "18歳以上", "agree", { need: 1, text: "18歳以上です" }], RULE, AGREE] },
     デジタル相談室: { title: "LIS デジタル相談室 参加希望", fields: [NAME, MAIL, ["topic", "相談したいこと", "checks", { opt: ["パソコンの基本操作", "スマートフォンの基本操作", "インターネット・メール・LINE", "写真整理・画像編集", "AIの使い方", "SNS・ブログ", "そのほか"] }], ["device", "お持ちになる機器(例: iPhone、Windowsのパソコン)", "text"], ["days", "参加しやすい曜日と時間", "text"], ["note", "困っていること", "area", { help: "パスワードや暗証番号は書かないでください。" }], RULE, AGREE] },
     お問い合わせ: { title: "お問い合わせ", fields: [["kind", "お問い合わせの種類", "select", { need: 1, opt: ["企業・団体からのご相談", "撮影についての質問", "アプリ・ゲームについて", "地域・観光の企画", "取材・掲載・作品の利用", "そのほか"] }], ["org", "会社・団体名", "text", { auto: "organization" }], NAME, MAIL, ["note", "お問い合わせの内容", "area", { need: 1 }], AGREE] },
   };
@@ -91,10 +91,10 @@
   function build(box, key) {
     const F = FORMS[key], out = (D.外部フォーム || {})[key];
     if (/^https:\/\//.test(out || "")) return box.replaceChildren(el("p", {}, "下のボタンから、専用のフォームを開いてお送りください。"), el("a", { class: "btn", href: out, target: "_blank", rel: "noopener" }, "フォームを開く ↗"));
-    const form = el("form", { class: "form", autocomplete: "on" }), get = [];
+    const form = el("form", { class: "form", autocomplete: "on" }), get = [], agreed = [];
     for (const [id, label, type, o = {}] of F.fields) {
       const fid = "f-" + id, must = o.need ? el("em", {}, "必須") : null, help = o.help ? el("small", { id: fid + "-h" }, o.help) : null; let c;
-      if (type === "agree") { c = el("input", { type: "checkbox", id: fid, required: !!o.need }); form.append(el("div", { class: "agree" }, c, el("label", { for: fid }, o.text), o.link ? el("a", { href: "privacy.html", target: "_blank", rel: "noopener" }, "プライバシーポリシー") : null)); get.push(() => [o.text, c.checked ? "はい" : "いいえ"]); continue; }
+      if (type === "agree") { c = el("input", { type: "checkbox", id: fid, required: !!o.need }); form.append(el("div", { class: "agree" }, c, el("label", { for: fid }, o.text), o.link ? el("a", { href: "privacy.html", target: "_blank", rel: "noopener" }, "プライバシーポリシー") : null)); agreed.push(() => c.checked && label); continue; }
       if (type === "checks") { const cs = o.opt.map((t, i) => [t, el("input", { type: "checkbox", id: fid + i })]); form.append(el("fieldset", {}, el("legend", {}, label), ...cs.map(([t, i]) => el("label", {}, i, t)))); get.push(() => [label, cs.filter(x => x[1].checked).map(x => x[0]).join("、")]); continue; }
       const at = { id: fid, required: !!o.need, autocomplete: o.auto, "aria-describedby": help && fid + "-h" };
       if (type === "select") c = el("select", at, el("option", { value: "" }, "選んでください"), ...o.opt.map(t => el("option", { value: t }, t)));
@@ -107,8 +107,9 @@
     form.addEventListener("submit", e => {
       e.preventDefault();
       for (const c of $("input[required]:not([type=checkbox]),textarea[required]", form)) if (!c.value.trim()) { c.value = ""; return c.reportValidity(); }
-      const body = `${F.title}\n\n` + get.map(f => f()).map(([k, v]) => `■ ${k}\n${v || "(記入なし)"}`).join("\n\n") + "\n";
-      let url = mailURL(sub, body); const long = url.length > 1900; if (long) url = mailURL(sub, "(コピーした内容を、ここに貼り付けてください)\n");
+      const body = `${F.title}\n\n` + [...get.map(f => f()), ["確認したこと", agreed.map(f => f()).filter(Boolean).join("、")]].filter(x => x[1]).map(([k, v]) => `■ ${k.replace(/\(.*?\)/g, "")}\n${v}`).join("\n\n") + "\n";
+      let url = mailURL(sub, body); const long = url.length > (/Windows/.test(navigator.userAgent) ? 1900 : 6000);       // Windowsは長い住所でメールが開かないことがある
+      if (long) url = mailURL(sub, "(コピーした内容を、ここに貼り付けてください)\n");
       const ta = el("textarea", { readonly: true, rows: 12, "aria-label": "送る内容" }), say = el("p", { role: "status" }), cp = el("button", { type: "button", class: "btn" }, long ? "1. 内容をコピーする" : "内容をコピーする"), back = el("button", { type: "button", class: "btn l" }, "入力に戻る"); ta.value = body;
       cp.addEventListener("click", () => copy(ta, say)); back.addEventListener("click", () => { res.hidden = true; form.hidden = false; form.querySelector("input,select").focus(); });
       res.replaceChildren(el("h3", {}, "まだ送信されていません"), el("p", {}, long ? "内容が長いため、先に「内容をコピーする」を押し、開いたメールに貼り付けて送信してください。" : "内容を確認し、メールかLINEで送ってください。メールは、開いた画面で送信ボタンを押すと届きます。"), ta,
