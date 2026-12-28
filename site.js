@@ -75,10 +75,16 @@
   for (const e of $("[data-reports]")) { const a = list(com.活動報告); if (a.length) e.replaceChildren(...a.map(x => el("div", { class: "item" }, el("small", {}, x.日付 || ""), el("b", {}, x.題名 || ""), el("span", {}, x.内容 || "")))); }
   for (const e of $("[data-gallery]")) { const a = list(D.ギャラリー).filter(x => x.掲載許可 === true && x.画像); if (a.length) { e.className = "gallery"; e.replaceChildren(...a.map(x => el("figure", {}, el("img", { src: x.画像, alt: x.説明 || "", loading: "lazy" }), el("figcaption", {}, x.説明 || "")))); } }
 
-  // 撮影機材。写真がない機種と、写真が開けないときは、仮の絵を出す。「表示」が true でない機種は、このPCの中の確認でだけ見える
-  for (const e of $("[data-gear]")) { const a = list(D.撮影機材).filter(x => x.機種 && (x.表示 === true || local)), blank = "img/gear-blank.svg"; if (!a.length) continue;
-    e.replaceChildren(el("div", { class: "cards gear" }, ...a.map(x => { const i = el("img", { src: x.画像 || blank, alt: x.画像 ? x.機種 : x.機種 + "(写真は準備中)", width: 800, height: 600, loading: "lazy" }); i.addEventListener("error", () => { if (i.getAttribute("src") !== blank) i.src = blank; });
-      return el("article", { class: "card" }, i, el("div", {}, x.表示 === true ? null : el("span", { class: "draft" }, "非表示"), el("h4", {}, x.機種), el("p", {}, x.用途 || ""))); })), ...(a.some(x => !x.画像) ? [el("p", { class: "note" }, "機材の写真は、順次掲載します。")] : [])); }
+  // 撮影機材。分類ごとに並べる。写真がない機種と、写真が開けないときは、仮の絵を出す。「表示」が true でない機種は、このPCの中の確認でだけ見える
+  const KIND = { フルサイズ: "FULL FRAME｜フルサイズ", "APS-C": "APS-C｜DXフォーマット", コンパクト: "COMPACT｜コンパクトカメラ", そのほか: "そのほかの機材" };
+  for (const e of $("[data-gear]")) {
+    const a = list(D.撮影機材).filter(x => x.機種 && (x.表示 === true || local)), blank = "img/gear-blank.svg"; if (!a.length) continue;
+    const isImage = x => !!x.画像 && x.イメージ === true, some = a.some(isImage), mixed = some && a.some(x => x.画像 && !isImage(x));       // 実機の写真と混ざったら、どれがイメージかを1枚ずつ示す
+    const card = x => { const i = el("img", { src: x.画像 || blank, alt: x.機種 + (!x.画像 ? "(写真は準備中)" : isImage(x) ? "のイメージ" : ""), width: 640, height: 480, loading: "lazy" }); i.addEventListener("error", () => { if (i.getAttribute("src") !== blank) i.src = blank; });
+      return el("article", { class: "card" }, i, el("div", {}, x.表示 === true ? null : el("span", { class: "draft" }, "非表示"), el("h4", {}, x.機種), el("p", {}, x.用途 || ""), mixed && isImage(x) ? el("small", {}, "イメージ") : null)); };
+    e.replaceChildren(...Object.keys(KIND).flatMap(k => { const g = a.filter(x => (x.分類 in KIND ? x.分類 : "そのほか") === k); return g.length ? [el("h3", {}, KIND[k]), el("div", { class: "cards gear" }, ...g.map(card))] : []; }),
+      ...(some ? [el("p", { class: "note" }, mixed ? "「イメージ」と付いた画像は、機種紹介用のイメージです。" : "掲載画像は機種紹介用のイメージです。")] : []), ...(a.some(x => !x.画像) ? [el("p", { class: "note" }, "機材の写真は、順次掲載します。")] : []));
+  }
 
   // フォーム。種類: text email tel area select checks agree
   const contact = D.連絡先 || {}, NAME = ["name", "お名前", "text", { need: 1, auto: "name" }], MAIL = ["mail", "返信先のメールアドレス", "email", { need: 1, auto: "email" }];
