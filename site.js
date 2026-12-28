@@ -31,6 +31,17 @@
   const lacks = { 撮影: NEED.filter(k => !done(terms[k])), コミュニティ: joinLacks(com), デジタル相談室: joinLacks(dig), お問い合わせ: [] };
   const pay = D.お支払い方法 || {}, payRows = list(pay.項目).filter(x => x.対象 && (x.内容 || x.税区分の確認前)), payOK = pay.確認済み === true && payRows.length > 0; if (!payOK) lacks.撮影.push("お支払い方法");
   const priceOK = done(terms.料金と税区分);
+  // サービスご利用条件。確定と制定日がそろうまで、ページの中身もリンクも出さない
+  const TM = D.サービスご利用条件 || {}, tmOK = done(TM) && !!TM.制定日, tmShow = tmOK || local && has(TM), tmLink = () => el("p", { class: "tmlink" }, tmOK ? null : el("span", { class: "draft" }, "案・確認待ち"), el("a", { href: "terms.html" }, "サービスご利用条件を読む"));
+  if (tmShow) {
+    for (const e of $("[data-terms]")) e.replaceChildren(tmLink());
+    for (const e of $("[data-terms-body]")) {
+      const ch = []; for (const x of list(TM.項目)) x.見出し || !ch.length ? ch.push({ t: x.見出し || "ご案内", a: x.見出し ? [] : [x] }) : ch[ch.length - 1].a.push(x);
+      const body = a => { const out = []; for (const x of a) { const row = typeof x === "object", last = out[out.length - 1]; let box = last && last.tagName === (row ? "DL" : "UL") ? last : null; if (!box) out.push(box = row ? el("dl", { class: "rules" }) : el("ul", { class: "plain" })); row ? box.append(el("dt", {}, x.対象), el("dd", {}, x.内容)) : box.append(el("li", {}, x)); } return out; };
+      e.replaceChildren(...(tmOK ? [] : [el("p", {}, el("span", { class: "draft" }, "案・確認待ち"), "このPCの中でだけ見えています。")]), ...ch.flatMap(c => [el("h2", { class: "tmh" }, c.t), ...body(c.a)]),
+        el("p", { class: "note" }, `制定日: ${TM.制定日 || "未定"}`, ...(TM.改定日 ? [el("br"), `改定日: ${TM.改定日}`] : [])));
+    }
+  }
 
   // 実際に使う状態。条件の確認が残っていれば開かない
   const state = (group, raw) => {
@@ -51,16 +62,16 @@
   for (const e of $("[data-status]")) e.replaceChildren(tag(group[e.dataset.status] || "準備中"));
 
   // 料金表
-  const price = x => { const p = String(x.料金 || ""); if (!priceOK && (!local || !p)) return "確認中"; if (!p) return "受付開始時にご案内"; return p + (priceOK && /円/.test(p) ? `(${terms.料金と税区分.内容})` : ""); };
+  const price = x => { const p = String(x.料金 || ""); if (!priceOK && (!local || !p)) return "確認中"; return /円/.test(p) ? p.replace(/〜$/, "") + "〜" + (priceOK ? `（${terms.料金と税区分.内容}）` : "") : el("span", { class: "tag plan" }, "個別見積もり"); };
   for (const box of $("[data-services]")) {
     const rows = shown.filter(x => x.part === box.dataset.services);
-    box.replaceChildren(el("table", { class: "price" }, el("thead", {}, el("tr", {}, ...["サービス", "基本料金", "撮影・納品内容", "受付状況"].map(t => el("th", { scope: "col" }, t)))),
+    box.replaceChildren(el("table", { class: "price" }, el("thead", {}, el("tr", {}, ...["サービス", "基本料金", "料金に含まれる内容", "受付状況"].map(t => el("th", { scope: "col" }, t)))),
       el("tbody", {}, ...rows.map(x => { const can = OPEN.includes(x.now); let b = null; if (can) { b = el("a", { href: "#form", class: "pick" }, x.now === "相談受付中" ? "相談する" : "依頼する"); b.addEventListener("click", () => { const s = document.getElementById("f-service"); if (s) s.value = x.名前; }); }
-        return el("tr", {}, el("th", { scope: "row" }, x.名前), el("td", { "data-l": "基本料金" }, price(x)), el("td", { "data-l": "内容" }, x.内容 || "受付開始時にご案内"), el("td", { "data-l": "受付状況" }, tag(x.now), b)); }))));
+        return el("tr", {}, el("th", { scope: "row" }, x.名前), el("td", { "data-l": "基本料金" }, price(x)), el("td", { "data-l": "含まれる内容" }, x.内容 || "受付開始時にご案内"), el("td", { "data-l": "受付状況" }, tag(x.now), b)); }))));
   }
   // 金額の入った行は、税区分が決まるまで「税区分の確認前」の文章を出す
   const wip = () => el("span", { class: "draft" }, "案・確認待ち");
-  const words = x => typeof x === "string" ? [x] : !x.税区分の確認前 ? [x.内容] : priceOK && x.内容 ? [x.内容] : local && x.内容 ? [wip(), x.内容] : [x.税区分の確認前];
+  const words = x => typeof x === "string" ? [x] : !x.税区分の確認前 ? [x.内容] : priceOK && x.内容 ? [x.内容.replace(/[\d,]+円/g, m => `${m}（${terms.料金と税区分.内容}）`)] : local && x.内容 ? [wip(), x.内容] : [x.税区分の確認前];
   const text = t => t.内容 ? [t.内容] : [el("ul", { class: "plain" }, ...list(t.項目).map(x => el("li", {}, x.対象 ? x.対象 + ": " : null, ...words(x))))];
   const table = a => el("dl", { class: "rules" }, ...a.flatMap(x => [el("dt", {}, x.対象), el("dd", {}, ...words(x))]));
   // 条件と規約。確認前の案は、このPCの中でだけ見える
@@ -70,6 +81,32 @@
   for (const e of $("[data-common]")) put(e, rule, "内容を確認しています。募集開始までに、このページに掲載します。");
   if (payRows.length && (payOK || local)) for (const e of $("[data-pay]")) e.replaceChildren(...(payOK ? [] : [wip()]), table(payRows), ...(pay.補足 ? [el("p", { class: "note" }, pay.補足)] : []));
   for (const e of $("[data-about]")) { const t = (e.dataset.about === "コミュニティ" ? com : dig).概要; if (done(t) || local && has(t)) e.replaceChildren(...(done(t) ? [] : [wip()]), table(list(t.項目))); }
+  // 出張料金の表と計算。距離と金額は設定ファイルから読む。確定するまで出さない。入力した距離は、保存も送信もしない
+  const TR = D.出張料金 || {}, trOK = done(TR) && !!TR.基準地点 && TR.単価 > 0 && priceOK;
+  if (trOK || local && has(TR) && priceOK) {
+    const tax = `（${terms.料金と税区分.内容}）`, fee = km => Math.round(Math.max(0, km - TR.無料の距離) * 2 * TR.単価), yen = n => n ? `${n.toLocaleString("ja-JP")}円${tax}` : "無料";
+    for (const e of $("[data-travel-link]")) e.hidden = false;
+    for (const e of $("[data-travel]")) {
+      const area = el("select", { id: "t-area" }, el("option", {}, "福島県内"), el("option", {}, "福島県外")), km = el("input", { id: "t-km", type: "text", inputmode: "decimal", autocomplete: "off", maxlength: 8 }), box = el("div", { class: "field" }, el("label", { for: "t-km" }, `${TR.基準地点}から撮影場所までの片道の距離(km)`), km), out = el("div", { class: "calcout", role: "status" });
+      const show = () => {
+        const far = area.value === "福島県外", v = km.value.normalize("NFKC").trim(), n = /^\d+(\.\d+)?$/.test(v) ? Number(v) : NaN; box.hidden = far;
+        if (far) return out.replaceChildren(el("b", {}, "福島県外の撮影は、個別にお見積もりします。"), el("a", { class: "btn", href: "#form" }, "撮影の相談フォームへ"));
+        if (!v) return out.replaceChildren("片道の距離を入れると、概算の出張料金が出ます。");
+        if (!(n <= 300)) return out.replaceChildren("距離は、0から300までの数字で入れてください。");
+        out.replaceChildren(el("b", {}, `概算の出張料金: ${yen(fee(n))}`), el("span", {}, n > TR.無料の距離 ? `(${n}km − ${TR.無料の距離}km) × 往復2 × ${TR.単価}円` : `片道${TR.無料の距離}km以内は、出張料金がかかりません。`), el("span", {}, "高速道路料金、駐車場料金、宿泊の費用は含みません。正式な金額は、お見積もりでお知らせします。"));
+      };
+      area.addEventListener("change", show); km.addEventListener("input", show); show();
+      e.replaceChildren(el("h3", {}, trOK ? null : wip(), "出張料金（税込）"), el("p", {}, `距離の基準地点: ${TR.基準地点}`), table(list(TR.項目)),
+        el("div", { class: "two calc" }, el("div", {}, el("h4", {}, "出張料金の計算"), el("div", { class: "field" }, el("label", { for: "t-area" }, "撮影場所"), area), box, out), el("div", {}, el("h4", {}, "計算例"), el("dl", { class: "rules" }, ...list(TR.計算例).flatMap(k => [el("dt", {}, `片道${k}km`), el("dd", {}, yen(fee(k)))])))),
+        el("p", { class: "note" }, TR.補足 || "")); e.hidden = false;
+    }
+  }
+  // よくある質問。押すと回答が開く。条件の確定を待つ質問は、このPCの中でだけ見える
+  for (const e of $("[data-faq]")) {
+    const g = list(D.よくある質問).map(c => ({ t: c.分類, a: list(c.質問一覧).filter(x => x.質問 && x.回答 && (!x.待ち || local)) })).filter(c => c.a.length);
+    if (g.length) e.replaceChildren(...g.flatMap(c => [el("h3", {}, c.t), ...c.a.map(x => el("details", {}, el("summary", {}, x.質問), el("p", {}, x.待ち ? wip() : null, x.回答)))]));
+  }
+  for (const e of $("[data-flow]")) e.replaceChildren(...list(D.流れの補足).filter(x => x.補足 && (!x.待ち || local)).map(x => el("p", {}, x.待ち ? wip() : null, x.補足)));
   // 日程、活動報告、ギャラリー
   for (const e of $("[data-schedule]")) { const a = list((e.dataset.schedule === "コミュニティ" ? com : dig).日程); if (a.length) e.replaceChildren(...a.map(x => el("div", { class: "item" }, el("b", {}, x.日時 || "日時は調整中"), el("span", {}, `会場: ${x.会場 || "調整中"}`), el("span", {}, x.内容 || "")))); }
   for (const e of $("[data-reports]")) { const a = list(com.活動報告); if (a.length) e.replaceChildren(...a.map(x => el("div", { class: "item" }, el("small", {}, x.日付 || ""), el("b", {}, x.題名 || ""), el("span", {}, x.内容 || "")))); }
@@ -84,6 +121,21 @@
       return el("article", { class: "card" }, i, el("div", {}, x.表示 === true ? null : el("span", { class: "draft" }, "非表示"), el("h4", {}, x.機種), el("p", {}, x.用途 || ""), mixed && isImage(x) ? el("small", {}, "イメージ") : null)); };
     e.replaceChildren(...Object.keys(KIND).flatMap(k => { const g = a.filter(x => (x.分類 in KIND ? x.分類 : "そのほか") === k); return g.length ? [el("h3", {}, KIND[k]), el("div", { class: "cards gear" }, ...g.map(card))] : []; }),
       ...(some ? [el("p", { class: "note" }, mixed ? "「イメージ」と付いた画像は、機種紹介用のイメージです。" : "掲載画像は機種紹介用のイメージです。")] : []), ...(a.some(x => !x.画像) ? [el("p", { class: "note" }, "機材の写真は、順次掲載します。")] : []));
+  }
+
+  // 制作環境・使用技術
+  for (const e of $("[data-env]")) {
+    const g = list(D.制作環境).map(c => ({ t: c.見出し, a: list(c.項目).filter(x => x.名前 && x.表示 === true) })).filter(c => c.a.length);
+    if (g.length) e.replaceChildren(...g.flatMap(c => [el("h3", {}, c.t), el("div", { class: "cards env" }, ...c.a.map(x => el("article", { class: "card" }, x.画像 ? el("img", { src: x.画像, alt: "", loading: "lazy" }) : null, el("div", {}, el("span", { class: "tag " + (x.分野 === "開発中" ? "dev" : "plan") }, x.分野), el("h4", {}, x.名前), x.説明 ? el("p", {}, x.説明) : null, x.リンク ? el("a", { href: x.リンク }, x.リンクの文字 || "詳しく見る") : null))))]), el("p", { class: "note" }, "ソフトウェア名と製品名は、各社の商標または登録商標です。「開発中」のものは、完成した製品ではありません。"));
+  }
+  // 制作実績・活動紹介。出す項目があるカテゴリーだけを並べる。受注制作は、契約の確認と掲載許可がそろったものだけ
+  for (const e of $("[data-works]")) {
+    const g = list(D.制作実績).map(c => ({ ...c, 項目: list(c.項目).filter(x => x.題名 && x.表示 === true && (["自主制作", "活動"].includes(c.区分) || c.区分 === "受注制作" && x.契約の確認 === true && x.掲載許可 === true)) })).filter(c => c.項目.length); if (!g.length) continue;
+    const link = x => { if (!x.リンク) return null; const out = x.リンクの文字 || "開く"; return el("a", { href: x.リンク, target: "_blank", rel: "noopener", "aria-label": `${x.題名} ${x.説明 || ""}: ${out}` }, out + " ↗"); };
+    const card = x => el("article", { class: "card" }, x.画像 ? el("img", { src: x.画像, alt: "", loading: "lazy" }) : null, el("div", {}, x.進み具合 ? el("span", { class: "tag " + (["公開中", "納品済み"].includes(x.進み具合) ? "on" : /^開発/.test(x.進み具合) ? "dev" : "plan") }, x.進み具合) : null, el("h3", {}, x.題名), el("p", {}, x.説明 || ""), link(x)));
+    e.replaceChildren(el("div", { class: "jump" }, el("div", { class: "in" }, ...g.map((c, i) => el("a", { href: "#w" + i }, c.カテゴリー)))),
+      ...g.map((c, i) => el("section", { id: "w" + i, class: i % 2 ? "g" : null }, el("div", { class: "in" }, el("h2", {}, c.カテゴリー, el("span", { class: "kind" + (c.区分 === "受注制作" ? " order" : "") }, c.区分)), el("p", { class: "sub" }, c.説明 || ""), el("div", { class: "cards works" }, ...c.項目.map(card))))),
+      ...(g.some(c => c.区分 === "受注制作") ? [] : [el("div", { class: "in" }, el("p", { class: "note", style: "margin:24px 0 48px" }, "このページでご紹介しているのは、自主制作と活動の内容です。お客様からの受注・納品実績ではありません。"))]));
   }
 
   // フォーム。種類: text email tel area select checks agree
@@ -107,10 +159,11 @@
   function build(box, key) {
     const F = FORMS[key], out = (D.外部フォーム || {})[key];
     if (/^https:\/\//.test(out || "")) return box.replaceChildren(el("p", {}, "下のボタンから、専用のフォームを開いてお送りください。"), el("a", { class: "btn", href: out, target: "_blank", rel: "noopener" }, "フォームを開く ↗"));
-    const form = el("form", { class: "form", autocomplete: "on" }), get = [], agreed = [];
+    const form = el("form", { class: "form", autocomplete: "on" }), get = [], agreed = [], USE = { 撮影: "ご相談、お見積もり、撮影についてのご連絡", コミュニティ: "参加希望へのご連絡と、活動のご案内", デジタル相談室: "参加希望へのご連絡と、開催のご案内", お問い合わせ: "お問い合わせへの返信と対応" };
     if (F.note) form.append(el("p", { class: "note", style: "margin:0 0 24px" }, F.note));
     for (const [id, label, type, o = {}] of F.fields) {
       const fid = "f-" + id, must = o.need ? el("em", {}, "必須") : null, help = o.help ? el("small", { id: fid + "-h" }, o.help) : null; let c;
+      if (id === "agree") form.append(el("p", { class: "note", style: "margin:0 0 16px" }, `いただいた情報は、${USE[key]}のために使います。くわしくは、下のプライバシーポリシーをご確認ください。`));
       if (type === "agree") { c = el("input", { type: "checkbox", id: fid, required: !!o.need }); form.append(el("div", { class: "agree" }, c, el("label", { for: fid }, o.text), o.link ? el("a", { href: "privacy.html", target: "_blank", rel: "noopener" }, "プライバシーポリシー") : null)); agreed.push(() => c.checked && label); continue; }
       if (type === "checks") { const cs = o.opt.map((t, i) => [t, el("input", { type: "checkbox", id: fid + i })]); form.append(el("fieldset", {}, el("legend", {}, label), ...cs.map(([t, i]) => el("label", {}, i, t)))); get.push(() => [label, cs.filter(x => x[1].checked).map(x => x[0]).join("、")]); continue; }
       const at = { id: fid, required: !!o.need, autocomplete: o.auto, "aria-describedby": help && fid + "-h" };
@@ -119,6 +172,7 @@
       else c = el("input", { ...at, type, maxlength: 200 });
       form.append(el("div", { class: "field" }, el("label", { for: fid }, label, must), c, help)); get.push(() => [label, c.value.trim()]);
     }
+    if (tmShow && (key === "撮影" || key === "お問い合わせ")) form.append(tmLink());
     form.append(el("button", { class: "btn", type: "submit" }, "送る内容を確認する"), el("p", { class: "hint" }, "この時点では、まだ送信されません。入力した内容は、このホームページには保存されません。"));
     const res = el("div", { class: "result", tabindex: "-1", hidden: true }), sub = `【${F.title}】LIS公式HP`;
     form.addEventListener("submit", e => {
