@@ -24,10 +24,12 @@
   const local = ["127.0.0.1", "localhost", "[::1]", ""].includes(location.hostname);          // このPCの中での確認
   const trial = local && new URLSearchParams(location.search).get("preview") === "open";       // 受付後の見え方の確認。公開中のHPでは働かない
   const OPEN = ["受付中", "募集中", "参加希望受付中"], ALL = [...OPEN, "準備中", "受付停止中"];
-  const list = v => Array.isArray(v) ? v.filter(Boolean) : [], done = t => !!(t && t.確認済み === true && String(t.内容 || "").trim());
-  const terms = D.撮影の条件 || {}, NEED = ["料金と税区分", "交通費と追加料金", "キャンセル規定", "納品", "個人情報と肖像権"];
+  const list = v => Array.isArray(v) ? v.filter(Boolean) : [], has = t => !!(t && (String(t.内容 || "").trim() || list(t.項目).length)), done = t => has(t) && t.確認済み === true;
+  const terms = D.撮影の条件 || {}, NEED = ["料金と税区分", "消費税の案内", "契約条件と事業者情報", "交通費と追加料金", "キャンセル規定", "納品", "個人情報と肖像権"];
   const com = D.コミュニティ || {}, dig = D.デジタル相談室 || {}, fixed = g => list(g.日程).some(x => x.日時 && x.会場);
-  const lacks = { 撮影: NEED.filter(k => !done(terms[k])), コミュニティ: ["参加条件", "規約"].filter(k => !done(com[k])), デジタル相談室: [], お問い合わせ: [] };
+  const rule = D.地域活動共通規約, joinLacks = g => [...(done(g.参加条件) ? [] : ["参加条件"]), ...(done(rule) ? [] : ["地域活動共通規約"])];
+  const lacks = { 撮影: NEED.filter(k => !done(terms[k])), コミュニティ: joinLacks(com), デジタル相談室: joinLacks(dig), お問い合わせ: [] };
+  const pay = D.お支払い方法 || {}, payRows = list(pay.項目).filter(x => x.対象 && (x.内容 || x.税区分の確認前)), payOK = pay.確認済み === true && payRows.length > 0; if (!payOK) lacks.撮影.push("お支払い方法");
   const priceOK = done(terms.料金と税区分);
 
   // 実際に使う状態。条件の確認が残っていれば開かない
@@ -55,11 +57,18 @@
       el("tbody", {}, ...rows.map(x => { const can = OPEN.includes(x.now); let b = null; if (can) { b = el("a", { href: "#form", class: "pick" }, "依頼する"); b.addEventListener("click", () => { const s = document.getElementById("f-service"); if (s) s.value = x.名前; }); }
         return el("tr", {}, el("th", { scope: "row" }, x.名前), el("td", { "data-l": "基本料金" }, price(x)), el("td", { "data-l": "内容" }, x.内容 || "受付開始時にご案内"), el("td", { "data-l": "受付状況" }, tag(x.now), b)); }))));
   }
+  // 金額の入った行は、税区分が決まるまで「税区分の確認前」の文章を出す
+  const wip = () => el("span", { class: "draft" }, "案・確認待ち");
+  const words = x => typeof x === "string" ? [x] : !x.税区分の確認前 ? [x.内容] : priceOK && x.内容 ? [x.内容] : local && x.内容 ? [wip(), x.内容] : [x.税区分の確認前];
+  const text = t => t.内容 ? [t.内容] : [el("ul", { class: "plain" }, ...list(t.項目).map(x => el("li", {}, x.対象 ? x.対象 + ": " : null, ...words(x))))];
+  const table = a => el("dl", { class: "rules" }, ...a.flatMap(x => [el("dt", {}, x.対象), el("dd", {}, ...words(x))]));
   // 条件と規約。確認前の案は、このPCの中でだけ見える
-  const put = (e, t, wait) => { if (done(t)) e.replaceChildren(t.内容); else if (local && t && t.内容) e.replaceChildren(el("span", { class: "draft" }, "案・確認待ち"), t.内容); else e.textContent = wait; };
+  const put = (e, t, wait) => { if (done(t)) e.replaceChildren(...text(t)); else if (local && has(t)) e.replaceChildren(wip(), ...text(t)); else e.textContent = wait; };
   for (const e of $("[data-term]")) put(e, terms[e.dataset.term], "内容を確認しています。受付開始までに、このページに掲載します。");
-  for (const e of $("[data-com]")) put(e, com[e.dataset.com], "内容を確認しています。募集開始までに、このページに掲載します。");
-  for (const e of $("[data-fee]")) e.textContent = dig.参加料金 || "決まり次第、お知らせします。";
+  for (const e of $("[data-join]")) put(e, (e.dataset.join === "コミュニティ" ? com : dig).参加条件, "内容を確認しています。募集開始までに、このページに掲載します。");
+  for (const e of $("[data-common]")) put(e, rule, "内容を確認しています。募集開始までに、このページに掲載します。");
+  if (payRows.length && (payOK || local)) for (const e of $("[data-pay]")) e.replaceChildren(...(payOK ? [] : [wip()]), table(payRows), ...(pay.補足 ? [el("p", { class: "note" }, pay.補足)] : []));
+  for (const e of $("[data-about]")) { const t = (e.dataset.about === "コミュニティ" ? com : dig).概要; if (done(t) || local && has(t)) e.replaceChildren(...(done(t) ? [] : [wip()]), table(list(t.項目))); }
   // 日程、活動報告、ギャラリー
   for (const e of $("[data-schedule]")) { const a = list((e.dataset.schedule === "コミュニティ" ? com : dig).日程); if (a.length) e.replaceChildren(...a.map(x => el("div", { class: "item" }, el("b", {}, x.日時 || "日時は調整中"), el("span", {}, `会場: ${x.会場 || "調整中"}`), el("span", {}, x.内容 || "")))); }
   for (const e of $("[data-reports]")) { const a = list(com.活動報告); if (a.length) e.replaceChildren(...a.map(x => el("div", { class: "item" }, el("small", {}, x.日付 || ""), el("b", {}, x.題名 || ""), el("span", {}, x.内容 || "")))); }
@@ -68,11 +77,12 @@
   // フォーム。種類: text email tel area select checks agree
   const contact = D.連絡先 || {}, NAME = ["name", "お名前", "text", { need: 1, auto: "name" }], MAIL = ["mail", "返信先のメールアドレス", "email", { need: 1, auto: "email" }];
   const AGREE = ["agree", "", "agree", { need: 1, text: "プライバシーポリシーを読み、返信と対応のために情報を使うことに同意します", link: 1 }];
+  const RULE = ["rule", "", "agree", { need: 1, text: "参加条件と地域活動共通規約を読み、同意します" }];
   const FORMS = {
     撮影: { title: "撮影のご依頼", fields: [["service", "希望するサービス", "select", { need: 1, opt: openShots.map(x => x.名前) }], NAME, MAIL, ["tel", "電話番号", "tel", { auto: "tel" }], ["place", "撮影したい場所(市町村、施設名)", "text", { need: 1 }], ["date", "希望する日時(第1〜第3希望)", "area", { need: 1, rows: 3 }], ["people", "撮影する人数、品数など", "text"], ["child", "18歳未満の方の撮影", "select", { need: 1, opt: ["なし", "あり(保護者の同意を得ています)", "あり(保護者の同意はこれから確認します)"] }], ["venue", "学校、施設、イベントでの撮影許可", "select", { need: 1, opt: ["該当しない", "許可を得ている", "これから確認する"] }], ["note", "ご要望、ご事情など", "area"],
       ["publish", "写真や映像をHP・SNSに載せること", "select", { need: 1, opt: ["許可しない", "作品を見てから決める"], help: "撮影への同意とは別の確認です。" }], ["shoot", "", "agree", { need: 1, text: "写る方全員の、撮影への同意を確認します" }], AGREE] },
-    コミュニティ: { title: "LIS CREATORS COMMUNITY 参加希望", fields: [["name", "お名前または活動名", "text", { need: 1, auto: "nickname" }], MAIL, ["age", "年齢の区分", "select", { need: 1, opt: ["18歳以上", "18歳未満(保護者の同意を得ています)"] }], ["genre", "興味のある分野", "checks", { opt: ["写真", "イラスト", "漫画", "音楽", "映像", "AI", "アプリ制作", "そのほか"] }], ["exp", "創作の経験", "select", { opt: ["これから始めたい", "趣味で活動している", "仕事にしている"] }], ["days", "参加しやすい曜日と時間", "text"], ["note", "やってみたいこと、質問など", "area"], ["rule", "", "agree", { need: 1, text: "参加条件と規約を読み、同意します" }], AGREE] },
-    デジタル相談室: { title: "LIS デジタル相談室 参加希望", fields: [NAME, MAIL, ["topic", "相談したいこと", "checks", { opt: ["パソコンの基本操作", "スマートフォンの基本操作", "インターネット・メール・LINE", "写真整理・画像編集", "AIの使い方", "SNS・ブログ", "そのほか"] }], ["device", "お持ちになる機器(例: iPhone、Windowsのパソコン)", "text"], ["days", "参加しやすい曜日と時間", "text"], ["note", "困っていること", "area", { help: "パスワードや暗証番号は書かないでください。" }], AGREE] },
+    コミュニティ: { title: "LIS CREATORS COMMUNITY 参加希望", fields: [["name", "お名前または活動名", "text", { need: 1, auto: "nickname" }], MAIL, ["genre", "興味のある分野", "checks", { opt: ["写真", "映像", "イラスト", "漫画", "音楽", "AI", "アプリ制作", "ゲーム制作", "作品の交流", "地域貢献活動", "そのほか"] }], ["exp", "創作の経験", "select", { opt: ["これから始めたい", "趣味で活動している", "仕事にしている"] }], ["days", "参加しやすい曜日と時間", "text"], ["note", "やってみたいこと、質問など", "area"], ["age", "", "agree", { need: 1, text: "18歳以上です" }], RULE, AGREE] },
+    デジタル相談室: { title: "LIS デジタル相談室 参加希望", fields: [NAME, MAIL, ["topic", "相談したいこと", "checks", { opt: ["パソコンの基本操作", "スマートフォンの基本操作", "インターネット・メール・LINE", "写真整理・画像編集", "AIの使い方", "SNS・ブログ", "そのほか"] }], ["device", "お持ちになる機器(例: iPhone、Windowsのパソコン)", "text"], ["days", "参加しやすい曜日と時間", "text"], ["note", "困っていること", "area", { help: "パスワードや暗証番号は書かないでください。" }], RULE, AGREE] },
     お問い合わせ: { title: "お問い合わせ", fields: [["kind", "お問い合わせの種類", "select", { need: 1, opt: ["企業・団体からのご相談", "撮影についての質問", "アプリ・ゲームについて", "地域・観光の企画", "取材・掲載・作品の利用", "そのほか"] }], ["org", "会社・団体名", "text", { auto: "organization" }], NAME, MAIL, ["note", "お問い合わせの内容", "area", { need: 1 }], AGREE] },
   };
   const mailURL = (sub, body) => `mailto:${contact.メール}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body.replace(/\n/g, "\r\n"))}`;
@@ -112,7 +122,7 @@
 
   // このPCの中での確認のときだけ、残っている確認事項を出す
   if (local && document.body.dataset.page) {
-    const k = { photo: "撮影", community: "コミュニティ" }[document.body.dataset.page], left = k ? lacks[k] : [];
+    const k = { photo: "撮影", community: "コミュニティ", digital: "デジタル相談室" }[document.body.dataset.page], left = k ? lacks[k] : [];
     document.body.append(el("div", { class: "localbar" }, trial ? "このPCだけの表示: 受付を開始した後の見え方です。" : "このPCだけの表示" + (left.length ? `: 確認待ち ${left.join("、")}` : ": 確認待ちはありません") + "。", el("a", { href: trial ? location.pathname : "?preview=open" }, trial ? "今の状態に戻す" : "受付後の見え方を試す")));
   }
 })();
