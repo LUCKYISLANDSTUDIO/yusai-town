@@ -11,7 +11,7 @@ const HOME_CONTENT = {
     { id:"comic", title:"COMIC", jp:"漫画・物語", image:"backgrounds/manga.webp", scene:"manga", works:[
       SOCIAL.daily,SOCIAL.art,SOCIAL.town]},
     { id:"blog", title:"BLOG", jp:"公式ブログ・マガジン", image:"backgrounds/library.webp", scene:"library", works:[
-      SOCIAL.lis,SOCIAL.author,SOCIAL.daily,SOCIAL.art,SOCIAL.town,{...SOCIAL.cycle,scene:"cycle"},
+      SOCIAL.lis,SOCIAL.daily,SOCIAL.art,SOCIAL.town,{...SOCIAL.cycle,scene:"cycle"},
       {title:"KAEDE民俗学研究所",detail:"歴史・文化・民俗学の作品は研究所で紹介",info:true,scene:"kaede"}]},
     { id:"app", title:"APP", jp:"カメラ・便利ツール", image:"lab-art-photo-navi.png", scene:"appLab", works:[LAB_WORKS.photo]},
     { id:"shop", title:"SHOP", jp:"公式ショップ", image:"backgrounds/b1.webp", scene:"b1", works:[SHOP_WORKS.suzuri,SHOP_WORKS.stores,

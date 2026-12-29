@@ -32,20 +32,20 @@ const ROOM_CONTENT={
    contact:{title:"お問い合わせ",works:[
      {title:"メールでお問い合わせ",detail:"lucky.island.studio.2023@gmail.com",url:"mailto:lucky.island.studio.2023@gmail.com",contact:"メールを作成"},
      {title:"LUCKY ISLAND STUDIO 公式LINE",detail:"LINEで友だちに追加して、トークからお問い合わせください。",url:"https://lin.ee/Q7GVP0g",contact:"LINEを開く"}]},
-   follow:{title:"FOLLOW US｜公式SNS",works:[SOCIAL.studioIG,SOCIAL.creatorIG,SOCIAL.lis,SOCIAL.author,
+   follow:{title:"FOLLOW US｜公式SNS",works:[SOCIAL.studioIG,SOCIAL.creatorIG,SOCIAL.lis,
      {title:"YouTube",detail:"映像・ゲーム実況・ミュージックビデオ",url:"https://www.youtube.com/@luckyislandstudio"}]},
    comic:{title:"漫画ラウンジ｜作品案内",works:[SOCIAL.daily,SOCIAL.art,SOCIAL.town]},
    reading:{title:"図書館｜ブログ・読み物",intro:"カフェで読書を楽しむように、ご自由にお過ごしください。",category:"blog",exclude:["PARUPUNTE CYCLE","KAEDE民俗学研究所"]},
    journal:{title:"LIS PUBLISHING｜LIS JOURNALを読む",intro:"PARUPUNTEビルの中にある、LUCKY ISLAND STUDIOの出版部門からのご案内です。",works:[
-     {title:"LIS JOURNAL",detail:"会津の歴史と民俗、写真、制作日記などを載せるデジタルマガジン。",url:"https://luckyislandstudio.github.io/lis-journal/",contact:"LIS JOURNALを開く"}]},
+     {title:"LIS JOURNAL",detail:"会津の歴史と民俗、写真、制作日記などを載せるデジタルマガジン。",url:"https://sites.google.com/view/lis-journal/lis-journal",contact:"LIS JOURNALを開く"}]},
    journalKaede:{title:"LIS JOURNAL｜会津と福島の記事",intro:"LIS JOURNALの記事を、新しい画面で開きます。",works:[
-     {title:"会津知っテル？",detail:"会津知っテル？、民俗学編、福島怪異録の記事一覧。",url:"https://luckyislandstudio.github.io/lis-journal/place-kaede.html",contact:"記事の一覧を開く"}]},
+     {title:"会津知っテル？",detail:"会津知っテル？、民俗学編、福島怪異録の記事一覧。",url:"https://sites.google.com/view/lis-journal/kaede%E6%B0%91%E4%BF%97%E5%AD%A6%E7%A0%94%E7%A9%B6%E6%89%80",contact:"記事の一覧を開く"}]},
    journalComic:{title:"LIS JOURNAL｜PARUPUNTE!!の記事",intro:"LIS JOURNALの記事を、新しい画面で開きます。",works:[
-     {title:"PARUPUNTE!!",detail:"PARUPUNTE!!関連作品の記事一覧。",url:"https://luckyislandstudio.github.io/lis-journal/place-parupunte.html",contact:"記事の一覧を開く"}]},
+     {title:"PARUPUNTE!!",detail:"PARUPUNTE!!関連作品の記事一覧。",url:"https://sites.google.com/view/lis-journal/parupunte",contact:"記事の一覧を開く"}]},
    journalMusic:{title:"LIS JOURNAL｜音楽の記事",intro:"LIS JOURNALの記事を、新しい画面で開きます。",works:[
-     {title:"音楽の記事",detail:"音楽にまつわる記事の一覧。",url:"https://luckyislandstudio.github.io/lis-journal/place-music.html",contact:"記事の一覧を開く"}]},
+     {title:"音楽の記事",detail:"音楽にまつわる記事の一覧。",url:"https://sites.google.com/view/lis-journal/lis-music-station",contact:"記事の一覧を開く"}]},
    journalPhoto:{title:"LIS JOURNAL｜写真と撮影の記事",intro:"LIS JOURNALの記事を、新しい画面で開きます。",works:[
-     {title:"写真と撮影",detail:"写真と撮影の記事一覧。",url:"https://luckyislandstudio.github.io/lis-journal/place-station.html",contact:"記事の一覧を開く"}]},
+     {title:"写真と撮影",detail:"写真と撮影の記事一覧。",url:"https://sites.google.com/view/lis-journal/%E5%86%99%E7%9C%9F%E3%82%AE%E3%83%A3%E3%83%A9%E3%83%AA%E3%83%BC",contact:"記事の一覧を開く"}]},
    libraryGuide:{title:"COMIC & LIBRARY｜2階の案内",intro:"漫画ラウンジ：オリジナル漫画・物語。\n図書館：LISの読み物とブログ。\n研究所：地域の歴史、文化、伝承、民俗学。",body:"CHIAKIは10:00〜13:00と15:00〜20:00に漫画ラウンジ、13:00〜15:00に図書館で案内します。"},
    aizu:{title:"KAEDE民俗学研究所｜作品・資料",intro:"— 知れば知るほど、会津は面白い。 —",works:[
      SOCIAL.aizu,
